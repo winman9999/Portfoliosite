@@ -1,0 +1,115 @@
+#wf-portfolio .wf-ink-run{
+ --ink-paper:#f2f0e8;--ink-black:#181b20;
+ --ink-edge:clamp(18px,4.8vw,84px);
+ position:relative;background:var(--ink-paper);color:var(--ink-black)
+}
+/* In-flow space lets the sticky sheet release naturally into the gallery. */
+#wf-portfolio .wf-ink-moving::after{content:"";display:block;height:clamp(155px,39svh,440px)}
+#wf-portfolio .wf-ink-frame{
+ position:relative;isolation:isolate;overflow:hidden;min-height:clamp(min(340px,100svh),68svh,670px);
+ box-sizing:border-box;display:grid;align-items:center;
+ background:var(--ink-paper);border-block:1px solid #181b207d;color:var(--ink-black);
+}
+#wf-portfolio .wf-ink-frame::before{
+ content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:
+   radial-gradient(ellipse at 8% 17%,#00afc653,transparent 34%),
+   radial-gradient(ellipse at 89% 22%,#e7237a47,transparent 35%),
+   radial-gradient(ellipse at 88% 84%,#f1cd0057,transparent 36%),
+   radial-gradient(ellipse at 6% 88%,#23202a20,transparent 33%),
+   radial-gradient(circle,#181b2038 0 .65px,transparent .9px) center / 7px 7px,
+   repeating-linear-gradient(0deg,transparent 0 47px,#221e2b13 48px 49px);
+}
+#wf-portfolio .wf-ink-moving .wf-ink-frame{position:sticky;top:0}
+#wf-portfolio .wf-ink-moving .wf-ink-frame::before{
+ background:
+   radial-gradient(circle,#181b2037 0 .65px,transparent .9px) center / 7px 7px,
+   repeating-linear-gradient(0deg,transparent 0 47px,#221e2b13 48px 49px);
+}
+#wf-portfolio .wf-ink-canvas{
+ position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:none;pointer-events:none;
+}
+#wf-portfolio .wf-ink-moving .wf-ink-canvas{display:block}
+#wf-portfolio .wf-ink-copy{
+ box-sizing:border-box;width:max-content;max-width:86%;margin:64px auto;
+ padding:clamp(14px,3.2vw,44px);
+ border-block:1px solid #181b2077;background:#f2f0e8e8;
+}
+#wf-portfolio .wf-ink-kicker{
+ margin:0;font:700 clamp(.62rem,1.3vw,.82rem)/1.45 ui-monospace,monospace;letter-spacing:.12em;
+}
+#wf-portfolio :is(#wf-ink-title,.wf-ink-title-plate){
+ font-size:clamp(2.375rem,10.1vw,9.25rem);letter-spacing:-.082em;line-height:.87;font-weight:850;
+}
+#wf-portfolio :is(#wf-ink-title,.wf-ink-title-plate) em{
+ font-family:Georgia,serif;font-weight:400;letter-spacing:-.077em;
+}
+#wf-portfolio .wf-ink-copy > #wf-ink-title,
+#wf-portfolio .wf-ink-lockup{margin:clamp(8px,1.15vw,18px) 0 clamp(11px,1.35vw,20px)}
+#wf-portfolio .wf-ink-lockup{position:relative;isolation:isolate}
+#wf-portfolio .wf-ink-lockup #wf-ink-title{margin:0}
+#wf-portfolio .wf-ink-title-plate{
+ position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;user-select:none;display:none;
+}
+#wf-portfolio .wf-ink-moving .wf-ink-title-plate{display:block;opacity:0}
+#wf-portfolio .wf-ink-moving #wf-ink-title{opacity:var(--ink-locked,0)}
+#wf-portfolio .wf-ink-moving .wf-ink-copy:focus-within #wf-ink-title{opacity:1}
+#wf-portfolio .wf-ink-moving .wf-ink-copy:focus-within .wf-ink-title-plate{visibility:hidden}
+#wf-portfolio .wf-ink-copy a{
+ display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;
+ text-underline-offset:4px;
+}
+#wf-portfolio .wf-ink-register{
+ position:absolute;inset:23px var(--ink-edge);display:grid;grid-template-columns:1fr 1fr;
+ align-content:space-between;pointer-events:none;
+}
+#wf-portfolio .wf-ink-register i{
+ color:#25202b;position:relative;width:28px;height:28px;
+ background:linear-gradient(currentColor,currentColor) center / 100% 1px,
+            linear-gradient(currentColor,currentColor) center / 1px 100%;
+ background-repeat:no-repeat;
+}
+#wf-portfolio .wf-ink-register i::before{
+ content:"";position:absolute;inset:4px;border:1px solid currentColor;border-radius:50%;
+}
+#wf-portfolio .wf-ink-register i:nth-child(even){justify-self:end}
+#wf-portfolio .wf-ink-moving .wf-ink-register{visibility:hidden}
+#wf-portfolio .wf-ink-moving.wf-ink-locked .wf-ink-register{visibility:visible}
+#wf-portfolio .wf-ink-key{
+ position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+ display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink-black);
+ font:750 .8rem/1 ui-monospace,monospace;
+}
+#wf-portfolio .wf-ink-key span{
+ --swatch:#00afc6;--key-paper:#e6e1d7;
+ padding:.5em .84em;color:var(--ink-black);background:var(--swatch);
+}
+#wf-portfolio .wf-ink-key span+span{border-left:1px solid var(--ink-black)}
+#wf-portfolio .wf-ink-key span:nth-child(2){--swatch:#f36ca4}
+#wf-portfolio .wf-ink-key span:nth-child(3){--swatch:#f3d826}
+#wf-portfolio .wf-ink-key span:nth-child(4){--swatch:#181b20;--key-paper:#69676d;color:#fff}
+#wf-portfolio .wf-ink-moving .wf-ink-key span{
+ background:color-mix(in srgb,var(--swatch) calc(var(--ink-hit,0) * 100%),var(--key-paper));
+}
+#wf-portfolio .wf-app-plate{position:relative;overflow:hidden;isolation:isolate;background:#0a0d16;border-bottom:1px solid #505a6d}
+#wf-portfolio .wf-app-plate img{width:100%;aspect-ratio:16/10;object-fit:contain;display:block;background:#0a0d16}
+#wf-portfolio .wf-app-plate figcaption{position:absolute;right:0;bottom:0;padding:.32rem .62rem;border:1px solid #5b6370;border-right:0;border-bottom:0;background:#10131deb;color:#f2f0e8;font:650 .78rem/1.25 ui-monospace,monospace}
+@media(prefers-reduced-motion:no-preference){
+ #wf-portfolio .wf-app-plate::after{
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  opacity:var(--card-sweep,0);
+  background:linear-gradient(180deg,transparent 21%,#22d9e65a 22% 23%,transparent 24% 61%,#cf73f070 62% 64%,transparent 65%),repeating-linear-gradient(0deg,transparent 0 7px,#ff634e21 8px 9px);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #wf-portfolio .wf-ink-moving::after{display:none}
+ #wf-portfolio .wf-ink-moving .wf-ink-frame{position:relative}
+ #wf-portfolio .wf-ink-moving :is(.wf-ink-canvas,.wf-ink-title-plate){display:none}
+ #wf-portfolio .wf-ink-moving #wf-ink-title{opacity:1}
+}
+#wf-portfolio[data-wf-editorial] :is(#wf-play,#wf-games) .wf-project-sidelabel{color:var(--signal-quiet)}
+@media(max-width:460px){
+ #wf-portfolio .wf-ink-copy{margin:63px auto}
+ #wf-portfolio :is(#wf-ink-title,.wf-ink-title-plate){font-size:clamp(1.75rem,11.25vw,3.25rem)}
+}
+#wf-portfolio[data-wf-editorial] :is(#wf-play,#wf-games) .wf-playheading p{color:var(--signal-quiet)}

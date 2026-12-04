@@ -1,0 +1,215 @@
+/* Babs badge: four decorative digital separations, aligned to the same art. */
+#babs-hero-feature .babs-press-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  background: #faf4e8;
+}
+@supports (width: 1cqh) {
+  #babs-hero-feature .babs-press-art { display: grid; place-items: center; container-type: size; }
+  #wf-portfolio #babs-hero-feature .babs-press-art > img { width: min(100%,150cqh); height: auto; }
+}
+.babs-heromark > [data-babs-hero-art] {
+  --art-inset: clamp(15px,3.25vw,58px);
+  width: calc(100% - 2 * var(--art-inset));
+  margin: var(--art-inset);
+  padding: 0;
+}
+#wf-portfolio #babs-hero-feature:active { filter: none; }
+#wf-portfolio #babs-hero-feature::after { display: none; }
+#babs-hero-feature .babs-press-plates { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #babs-hero-feature {
+    --plate-x: clamp(5px, 1.12vw, 16px);
+    --plate-y: clamp(4px, .8vw, 11px);
+    --plate-on: 0;
+    --plate-offset: 0;
+  }
+  #babs-hero-feature:focus-visible,
+  #babs-hero-feature[data-babs-touch] {
+    --plate-on: 1;
+    --plate-offset: 1;
+    z-index: 4;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #babs-hero-feature:hover {
+      --plate-on: 1;
+      --plate-offset: 1;
+    }
+  }
+  #babs-hero-feature .babs-press-plates,
+  #babs-hero-feature .babs-press-plates > * {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  #babs-hero-feature .babs-press-plates {
+    display: block;
+    overflow: hidden;
+    z-index: 1;
+    isolation: isolate;
+    background: #faf4e8;
+    opacity: calc(var(--plate-on) * .87);
+    transition: opacity .24s ease-out;
+  }
+  #babs-hero-feature .babs-press-ink,
+  #babs-hero-feature .babs-press-marks {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+  #babs-hero-feature .babs-press-ink {
+    mix-blend-mode: multiply;
+    transform: translate(calc(var(--x, 0px) * var(--plate-offset)), calc(var(--y, 0px) * var(--plate-offset)));
+    transition: transform .36s cubic-bezier(.2,.75,.3,1);
+  }
+  #babs-hero-feature .babs-press-cyan {
+    --x: calc(-1 * var(--plate-x));
+    --y: var(--plate-y);
+    background-image: url('/assets/babs-ink-cyan.webp');
+  }
+  #babs-hero-feature .babs-press-magenta {
+    --x: var(--plate-x);
+    --y: calc(-1 * var(--plate-y));
+    background-image: url('/assets/babs-ink-magenta.webp');
+  }
+  #babs-hero-feature .babs-press-yellow {
+    --x: calc(.65 * var(--plate-x));
+    --y: var(--plate-y);
+    background-image: url('/assets/babs-ink-yellow.webp');
+  }
+  #babs-hero-feature .babs-press-black {
+    --x: calc(-.3 * var(--plate-x));
+    --y: calc(-.15 * var(--plate-y));
+    background-image: url('/assets/babs-ink-black.webp');
+  }
+  #babs-hero-feature .babs-press-marks {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none" stroke="%23790d3f" stroke-width="2"%3E%3Cdefs%3E%3Cg id="r"%3E%3Ccircle r="7"/%3E%3Cpath d="M-12 0h24M0-12v24"/%3E%3C/g%3E%3C/defs%3E%3Cuse href="%23r" x="40" y="42"/%3E%3Cuse href="%23r" x="680" y="42"/%3E%3Cuse href="%23r" x="40" y="438"/%3E%3Cuse href="%23r" x="680" y="438"/%3E%3C/svg%3E');
+  }
+  #babs-hero-feature[data-babs-touch] .babs-press-plates,
+  #babs-hero-feature[data-babs-touch] .babs-press-ink { transition-duration: 65ms; }
+  #babs-hero-feature[data-babs-leaving] .babs-press-plates { opacity: 0; transition: none; }
+
+  /* Both same-origin documents opt in. The link works normally without support. */
+  @view-transition { navigation: auto; }
+  #babs-hero-feature:not([data-babs-no-flight]) img,
+  .wf-logo-detail:not([data-babs-no-flight]) [data-babs-hero-art] { view-transition-name: babs-badge; }
+  ::view-transition-group(babs-badge) {
+    animation-duration: 620ms;
+    animation-timing-function: cubic-bezier(.22,.75,.18,1);
+  }
+  ::view-transition-old(babs-badge), ::view-transition-new(babs-badge) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  /* The case receives a quiet page fade under the moving artwork. Keep the
+     established glitch style for navigations to other portfolio routes. */
+  .wf-logo-detail::view-transition { background: #fff8e9; }
+  .wf-logo-detail::view-transition-image-pair(root) { isolation: isolate; }
+  .wf-logo-detail::view-transition-group(root) { animation-duration: 260ms; }
+  .wf-logo-detail::view-transition-old(root), .wf-logo-detail::view-transition-new(root) {
+    -webkit-mask-image: none;
+    mask-image: none;
+    mix-blend-mode: normal;
+  }
+  .wf-logo-detail::view-transition-old(root) { animation: babs-page-away 260ms ease-out both; }
+  .wf-logo-detail::view-transition-new(root) { animation: babs-page-in 260ms ease-out both; }
+  @keyframes babs-page-away { to { opacity: 0; } }
+  @keyframes babs-page-in { from { opacity: 0; } }
+}
+
+/* The authoring markup is a three-up gallery. Enhancement turns it into one
+   fixed-size proofing stage with all artwork using its original 3:2 canvas. */
+.babs .babs-pose-controls[hidden],
+.babs .babs-pose-stage > [hidden] { display: none !important; }
+.babs .babs-pose-controls {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  width: min(100%,620px);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.babs .babs-pose-controls button {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .5rem .55rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.babs .babs-pose-controls button span {
+  font: 700 .72rem/1 ui-monospace,monospace;
+}
+.babs .babs-pose-controls button[aria-selected="true"] {
+  background: var(--cherry);
+  color: var(--cream);
+  box-shadow: inset 0 -3px var(--cream);
+}
+.babs .babs-pose-controls button:focus-visible,
+.babs .babs-pose-stage > figure:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.babs [data-babs-poses-ready] .babs-pose-stage {
+  display: block;
+  width: min(100%,960px);
+}
+.babs [data-babs-poses-ready] .babs-pose-stage > figure {
+  display: grid;
+  grid-template-columns: minmax(0,2.25fr) minmax(0,1fr);
+  border-color: var(--ink);
+}
+.babs [data-babs-poses-ready] .babs-pose-stage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  object-fit: contain;
+}
+.babs [data-babs-poses-ready] .babs-pose-stage figcaption {
+  align-content: center;
+  gap: .65rem;
+  padding: clamp(1rem,2.5vw,2.5rem);
+  border-top: 0;
+  border-left: 1px solid var(--ink);
+}
+.babs [data-babs-poses-ready] .babs-pose-stage figcaption strong {
+  color: var(--cherry);
+  font-size: clamp(1.2rem,2.5vw,1.95rem);
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+@media (max-width: 640px) {
+  .babs .babs-pose-controls button { font-size: .9rem; align-content: center; flex-wrap: wrap; }
+  .babs .babs-pose-controls button span { flex-basis: 100%; }
+  .babs [data-babs-poses-ready] .babs-pose-stage > figure { grid-template-columns: 1fr; }
+  .babs [data-babs-poses-ready] .babs-pose-stage figcaption {
+    min-height: 8.5rem;
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+    align-content: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .babs [data-babs-poses-ready] .babs-pose-stage .babs-pose-reveal img {
+    animation: babs-pose-develop .22s ease-out;
+  }
+  @keyframes babs-pose-develop { from { opacity: .48; } to { opacity: 1; } }
+}
+@media (forced-colors: active) {
+  .babs .babs-pose-controls button[aria-selected="true"] {
+    border: 2px solid Highlight;
+    color: Highlight;
+  }
+  #babs-hero-feature .babs-press-plates { display: none; }
+}

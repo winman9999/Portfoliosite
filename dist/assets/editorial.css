@@ -1,0 +1,47 @@
+#wf-portfolio .wf-cut-graphic img{object-fit:contain;background:#141d19}
+#wf-portfolio .wf-cut-graphic:hover img{filter:none}
+#wf-portfolio .wf-cut-babs{background:#fffaf0;z-index:2;scroll-margin-top:1.25rem}
+#wf-portfolio .wf-cut-babs img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;background:#faf4e8}
+#wf-portfolio .wf-cut-babs small{color:#352321}
+#wf-portfolio .wf-cut-babs:hover,#wf-portfolio .wf-cut-babs:focus-visible{z-index:4}
+#wf-portfolio .wf-cut-babs:focus-visible{outline:3px solid #ad2881;outline-offset:4px}
+#wf-portfolio .wf-progress{position:fixed;z-index:25;top:0;left:0;width:100%;height:3px;pointer-events:none;display:none}
+#wf-portfolio.wf-responsive .wf-progress{display:block}
+#wf-portfolio .wf-progress i{display:block;width:100%;height:100%;background:#ff513c;transform:scaleX(var(--wf-scroll,0));transform-origin:left center}
+#wf-portfolio .wf-navlinks a[aria-current="location"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+#wf-portfolio #wf-employer-work{padding-top:clamp(48px,8vw,125px);padding-bottom:clamp(48px,8vw,125px)}
+#wf-portfolio .wf-focus-intro{max-width:60ch;font-size:clamp(1.02rem,2vw,1.24rem)}
+#wf-portfolio .wf-case-switch{display:none}
+#wf-portfolio .wf-case-switch[role=tablist]{display:flex;flex-wrap:wrap;gap:.52rem;margin:1.4rem 0 1rem}
+#wf-portfolio .wf-case-switch button{color:#171916;min-height:48px;display:flex;align-items:center;gap:.58rem;padding:.58rem .83rem;background:#f6f5ee;border:1px solid #92978b;border-radius:3px;font-weight:700}
+#wf-portfolio .wf-case-switch button span{font-family:ui-monospace,monospace;font-size:.7rem;opacity:.72}
+#wf-portfolio .wf-case-switch button[aria-selected=true]{color:#fff;background:#171916;border-color:#171916}
+#wf-portfolio .wf-focus-case{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-items:center;gap:clamp(14px,4vw,60px);border:1px solid #92978b;background:#f8f6ef;margin:.8rem 0;padding:clamp(13px,3vw,38px);min-width:0}
+#wf-portfolio .wf-focus-case[hidden]{display:none!important}
+#wf-portfolio .wf-focus-case h3{font-size:clamp(2rem,5.4vw,5.5rem);letter-spacing:-.07em;line-height:.9;margin:.25rem 0 1rem}
+#wf-portfolio .wf-focus-case .wf-focus-proof{padding-left:.72rem;border-left:3px solid #d94634;margin:.85rem 0}
+#wf-portfolio .wf-focus-link{display:inline-flex;align-items:center;gap:.38rem;padding:.4rem 0;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-weight:750}
+#wf-portfolio .wf-focus-media{position:relative;isolation:isolate;border:1px solid #27332d;background:#171916;color:#fff;min-width:0;overflow:hidden}
+#wf-portfolio .wf-focus-media img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#212522;display:block}
+#wf-portfolio .wf-focus-media figcaption{font: .87rem/1.4 Arial,sans-serif;padding:.8rem .95rem;color:#f2efe5}
+#wf-portfolio .wf-resume-chapter{background:#e5e9df;padding-top:clamp(35px,6vw,72px);padding-bottom:clamp(35px,6vw,72px)}
+@media(max-width:700px){
+ #wf-portfolio .wf-focus-case{grid-template-columns:minmax(0,1fr);gap:15px}
+ #wf-portfolio .wf-case-switch button{flex:1;justify-content:center;min-width:6rem}
+ #wf-portfolio .wf-navlinks{gap:5px 12px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ #wf-portfolio .wf-focus-case.wf-case-enter{animation:wf-preview-card-in .36s cubic-bezier(.2,.8,.25,1) both}
+ #wf-portfolio.wf-responsive .wf-chapter-arrive{animation:wf-preview-arrive .65s cubic-bezier(.2,.75,.2,1) both}
+ @keyframes wf-preview-card-in{from{opacity:.46;translate:0 8px}to{opacity:1;translate:0 0}}
+ @keyframes wf-preview-arrive{from{opacity:.78;translate:0 13px}to{opacity:1;translate:0 0}}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #wf-portfolio .wf-focus-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(340px circle at var(--spot-x,50%) var(--spot-y,50%),#fff4a83b,transparent 72%);opacity:0;transition:opacity .25s}
+ #wf-portfolio .wf-focus-media:hover::after{opacity:1}
+ #wf-portfolio .wf-focus-media img{transition:transform .4s ease}
+ #wf-portfolio .wf-focus-media:hover img{transform:scale(1.018)}
+}
+@media(prefers-reduced-motion:reduce){
+ #wf-portfolio .wf-focus-case,#wf-portfolio .wf-focus-media img,#wf-portfolio .wf-focus-media::after{animation:none!important;transition:none!important;transform:none}
+}
