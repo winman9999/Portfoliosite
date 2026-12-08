@@ -1,0 +1,346 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>The Pressroom in 3D | Winston Fulbright</title>
+<style>
+:root{color-scheme:dark;--ink:#16141d;--card:#211e2b;--rule:#53495b;--paper:#f0e6d4;--muted:#c8bfc8;--c:#7feae5;--m:#ffa2d9;--y:#f4d05c;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0}a{color:inherit}button{cursor:pointer;font:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:4px}[hidden]{display:none!important}
+.shell{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,48px)}header,.intro{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}header{padding:16px 0;border-bottom:1px solid var(--rule)}nav{display:flex;gap:14px;flex-wrap:wrap}.mono,nav,.eyebrow,footer{font:700 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase}.mark{color:var(--y);text-decoration:none}.intro{align-items:end;padding:clamp(22px,4vw,45px) 0 16px}.eyebrow{color:var(--m);margin-bottom:6px}.intro h1{font:900 clamp(2.7rem,9vw,7.4rem)/.88 Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.015em}.intro p{color:var(--muted);max-width:33ch}
+.scene{position:relative;width:100%;aspect-ratio:1672/941;overflow:hidden;border:1px solid var(--rule)}.plate{position:absolute;inset:0;background:#211d2a ;transition:transform .5s ease}.scene[data-focus=mac] .plate{transform:scale(1.07);transform-origin:25% 35%}.scene[data-focus=press] .plate{transform:scale(1.07);transform-origin:68% 51%}.plate:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#14121a75,transparent 36%);pointer-events:none}.preview-proof{position:absolute;left:58.5%;top:43.6%;width:24.2%;height:15.3%;clip-path:polygon(4% 0,88% 0,100% 100%,0 100%);background:#554 url('https://www.winstonfulbright.com/assets/photo-in-the-american-south-400.webp') center 45%/cover no-repeat;filter:grayscale(1) brightness(.88)}
+.hot{position:absolute;display:flex;align-items:end;justify-content:start;padding:3%;background:transparent;border:0;color:var(--c)}.hot:hover,.hot:focus-visible{outline:2px solid currentColor;outline-offset:-3px;background:#f9efff13}.hot b{background:#16141dec;border:1px solid currentColor;padding:.48em .64em;font:800 clamp(.6rem,1.5vw,.9rem) var(--mono);box-shadow:4px 4px 0 #0b0b11;white-space:nowrap}.hot.mac{left:11%;top:10%;width:31%;height:52%}.hot.press{left:49%;top:20%;width:40%;height:45%;color:var(--m)}.stamp{position:absolute;bottom:4%;right:2%;background:#18151def;padding:5px 7px;pointer-events:none;font-size:clamp(.44rem,1vw,.7rem)}
+.stations,.project-grid,.quick-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stations{margin:11px 0 23px}.station{text-align:left;border:1px solid var(--rule);background:var(--card);color:var(--paper);padding:12px}.station:hover{border-color:var(--c)}.station small{display:block;color:var(--muted);font-family:var(--mono)}.station b{color:var(--c);margin-right:.35em}.station+button b{color:var(--m)}
+details{margin-bottom:20px;border:1px solid var(--rule);padding:12px}summary{cursor:pointer;font-weight:700}.quick-cols ul{padding-left:18px;margin:.5rem 0}footer{color:var(--muted);margin-bottom:22px}
+dialog{width:min(94%,850px);max-height:88vh;max-height:88dvh;background:var(--card);color:var(--paper);border:1px solid var(--rule);padding:0;box-shadow:9px 9px #08070bb0}dialog::backdrop{background:#0a0812c0;backdrop-filter:blur(4px)}.titlebar{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:#282432;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--rule)}.inner{padding:clamp(12px,3vw,25px)}.inner h2{font-size:clamp(1.45rem,4.2vw,2.65rem);line-height:1.05;text-transform:uppercase}.inner p{color:var(--muted);margin:.4em 0 .8em}.filters{display:flex;gap:8px;margin:13px 0;flex-wrap:wrap}.chip,.link{display:inline-block;padding:.55em .78em;border:1px solid var(--rule);background:#282432;color:var(--paper);font:750 .78rem var(--mono);text-decoration:none}.chip:hover,.link:hover{border-color:var(--c)}.chip[aria-pressed=true],.live{background:var(--c);color:#0d1f21;border-color:var(--c)}.print .chip[aria-pressed=true],.run{background:var(--m);color:#241123;border-color:var(--m)}
+article{background:#15141d;border:1px solid var(--rule);overflow:hidden}article .thumb{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#302a3a}article .copy{padding:12px}article a{margin:0 6px 5px 0}
+.output{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.3fr);gap:12px}.pieces{display:grid;gap:7px;align-content:start}.pieces button{text-align:left}.picked{min-width:0;border:1px solid var(--rule);padding:11px;background:#15141d}.picked>a{margin:7px 0 2px}.tray{margin:12px 0 6px;overflow:hidden;border:1px solid var(--rule);background:#36313d;padding:10px}.slot{position:relative;z-index:2;height:9px;background:#100d17;border-radius:3px;border-bottom:2px solid #62576a}.sheet{margin:0 auto;background:#f0e6d4;color:#191624;padding:9px;max-width:450px}.sheet .proofmark{display:flex;gap:7px;align-items:center;justify-content:space-between;font:700 .65rem var(--mono)}.swatches{background:linear-gradient(90deg,#00aabd 25%,#e23a8c 25% 50%,#e4c62f 50% 75%,#211b1c 75%);width:48px;height:8px;flex:none}.sheet img{width:100%;display:block;margin-top:7px;max-height:250px;aspect-ratio:1.65;object-fit:contain;background:#e4d8c9}.feeding{animation:feed .65s cubic-bezier(.2,.64,.29,1) both}.feeding img{animation:register .7s ease-out both}@keyframes feed{from{clip-path:inset(82% 0 0);transform:translateY(-82%) rotate(-2deg)}to{clip-path:inset(0);transform:none}}@keyframes register{0%,45%{filter:drop-shadow(5px -2px #00aabd) drop-shadow(-5px 2px #e23a8c)}100%{filter:none}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:590px){.output,.project-grid,.quick-cols{grid-template-columns:1fr}.pieces{grid-template-columns:1fr 1fr}.station{padding:8px}.station small{font-size:.65rem}.intro p{font-size:.9rem}.hot{padding:1.6%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene .plate{transform:none!important}}
+
+/* Pressroom v2: translucent iMac G3 body and early Aqua desktop */
+.hot.mac{left:9.8%;top:9%;width:32%;height:53%;padding:1.1%;display:flex;align-items:end;justify-content:start;color:#b3ffff}
+.hot.mac:hover,.hot.mac:focus-visible{background:none;outline:2px solid #9ef4ff;border-radius:16%;outline-offset:3px}
+#mac{width:min(96%,940px);background:none;border:0;box-shadow:none;max-height:94vh;max-height:94dvh;color:#172b40;color-scheme:light}
+.g3-body{border-radius:clamp(19px,5vw,58px) clamp(19px,5vw,58px) clamp(14px,3.5vw,36px) clamp(14px,3.5vw,36px);padding:clamp(8px,2.4vw,25px) clamp(7px,2.8vw,32px) 9px}
+.aqua-outer{border:clamp(4px,1vw,12px) solid #d4e4df;border-top-color:#e6f1ed;border-bottom-color:#9ebcbb;border-radius:clamp(10px,3vw,32px);overflow:hidden;background:#21469f;box-shadow:0 0 0 1px #2a6977,0 2px 8px #092c4b85,inset 0 2px 13px #0a155c}
+.aqua-menu{display:flex;flex-wrap:wrap;gap:7px 11px;align-items:center;padding:4px clamp(8px,1.5vw,16px);background:repeating-linear-gradient(0deg,#e9edf5 0 2px,#f4f7fc 2px 4px);box-shadow:0 1px 4px #142c64b5;font-size:.8rem}
+.aqua-menu strong{color:#183a78}.aqua-menu .era{margin-left:auto;color:#384861}
+.aqua-wall{position:relative;padding:clamp(7px,2vw,22px);background:radial-gradient(ellipse at 15% 100%,#63edfa 0%,transparent 50%),radial-gradient(ellipse at 95% -10%,#f4a5ff99,transparent 52%),linear-gradient(156deg,#192c74 22%,#2c5fbd 57%,#586dd5 71%,#12698f);isolation:isolate}
+.aqua-wall:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 85% 138%,transparent 0 31px,#d9faff2b 34px,#cdb9fa38 36px,transparent 45px);pointer-events:none}
+.finder{overflow:hidden;border:1px solid #677494;border-radius:9px;background:#fbfcff;box-shadow:0 9px 28px #0c19497c}
+.finder-bar{display:grid;grid-template-columns:minmax(78px,1fr) auto minmax(78px,1fr);align-items:center;gap:4px;padding:5px 8px;border-bottom:1px solid #8a9bb2;background:repeating-linear-gradient(0deg,#dce1e9a0 0 2px,#f4f6f9a0 2px 4px),linear-gradient(#fff,#aab5c7)}
+.finder-bar h2{font-size:clamp(.78rem,2.6vw,1rem);white-space:nowrap}
+.aqua-close,.g3-light{width:16px;height:16px;display:inline-grid;place-items:center}
+.aqua-close{padding:0;border-radius:100%;color:#4b1010;border:1px solid #b14447;background:radial-gradient(ellipse at 50% 19%,#ffe9eb 0%,#ff8a8c 34%,#f24852 68%,#ff9393);font:800 .7rem system-ui}
+.traffic{display:flex;align-items:center;gap:5px}.traffic i{display:block;width:14px;height:14px;border-radius:50%;border:1px solid #98682c;background:radial-gradient(ellipse at 50% 18%,#fffbed,#ffd87e 38%,#e4a133 73%,#ffdb7d)}.traffic i+i{border-color:#45894e;background:radial-gradient(ellipse at 50% 18%,#f1ffde,#a5e87c 38%,#50a844 73%,#bae993)}
+.finder-bar .aqua-back{justify-self:end;white-space:nowrap;font-size:.7rem;color:#253848;background:none;padding:3px 0;border:0}
+.finder-layout{display:grid;grid-template-columns:minmax(112px,.24fr) minmax(0,1fr)}
+.finder .filters{display:grid;align-content:start;gap:5px;margin:0;padding:10px 7px;background:linear-gradient(#eaf1f8,#d7e2f1);border-right:1px solid #a9bad0}
+.finder .filters strong{padding:2px 3px;color:#425775;font-size:.72rem}
+.finder .folder{color:#233955;display:flex;align-items:center;justify-content:flex-start;gap:.52em;white-space:nowrap;font:650 .8rem system-ui;padding:6px 8px;border:1px solid transparent;border-radius:5px;background:none;text-align:left}
+.folder-icon{display:inline-block;position:relative;width:1.4em;height:.92em;border:1px solid #2b71a5;border-radius:2px;background:linear-gradient(#e5faff,#70bde7 22%,#4f9eda);box-shadow:0 1px 2px #243e6555}.folder-icon:before{content:"";position:absolute;top:-.31em;left:0;width:56%;height:.31em;background:#7cc5ed;border-radius:2px 3px 0 0;border:1px solid #367da8;border-bottom:0}
+.finder .folder:hover,.finder .folder[aria-pressed=true]{color:#0d3468;border-color:#6b9ed0;background:linear-gradient(#f5fcff,#bcdfff 51%,#a8c9f0 52%,#d1eaff)}
+.finder-main{min-width:0;padding:clamp(7px,1.8vw,16px)}.finder-heading{font:750 .87rem system-ui;margin-bottom:8px;color:#395776}
+#mac .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mac article{border-radius:7px;background:#f5f7fc;border:1px solid #b7c7db;color:#102940}
+#mac .thumb{aspect-ratio:1.9;background:#d3e0f3}
+#mac .copy{padding:clamp(6px,1.15vw,12px)}#mac .copy p{font-size:.79rem;color:#374c6a;margin:.25em 0 .6em}#mac .copy h3{font-size:clamp(.82rem,2vw,1.15rem)}
+#mac .link{border:1px solid #a0b1ca;color:#17314f;border-radius:30px;background:linear-gradient(#fff,#dce7f2);font:700 .72rem system-ui;white-space:normal;padding:.43em .67em}
+#mac .link.live{border-color:#3674b4;background:linear-gradient(#f2ffff,#a7deff 49%,#77b9f2 51%,#c3e8ff);color:#132e4b}#mac .link:hover{box-shadow:0 0 0 2px #78a8e7}
+#mac :focus-visible{outline:3px solid #123d98;outline-offset:2px}
+.finder-foot{padding:3px 10px;text-align:center;background:repeating-linear-gradient(0deg,#e0e7f1 0 2px,#edf2f8 2px 4px);border-top:1px solid #b7c7db;color:#3c516e;font-size:.7rem}
+.g3-chin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 6px 0;color:#f3ffff;font:700 .68rem var(--mono);text-shadow:0 1px 2px #163a4e}
+.g3-vents{margin-left:auto;width:25%;height:7px;border-radius:8px;background:repeating-linear-gradient(90deg,#135067 0 2px,#89ccd0 2px 3px,transparent 3px 6px)}
+.g3-light{width:8px;height:8px}
+@media(max-width:560px){.finder-layout{grid-template-columns:1fr}.finder .filters{display:flex;align-items:center;flex-wrap:wrap;border-right:0;border-bottom:1px solid #a9bad0;padding:5px}.finder-bar{grid-template-columns:minmax(58px,1fr) auto minmax(58px,1fr)}.aqua-menu .era{display:none}}
+@media(max-width:390px){#mac .project-grid{grid-template-columns:1fr}.finder .filters strong{display:none}}
+
+
+/* Desktop to physical printout */
+#mac .desktop-layout{min-width:0;padding:clamp(12px,2.4vw,24px);background:repeating-linear-gradient(0deg,#f7f9fc 0 3px,#f2f6fb 3px 4px)}
+.desktop-layout p{font-size:.85rem;color:#334e6b;margin-bottom:12px}
+.desktop-folders{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,10px)}
+.desktop-folders button{display:grid;width:100%;height:100%;min-width:0;min-height:78px;justify-items:center;align-content:center;gap:10px;padding:8px 3px;border-radius:8px;border:1px solid transparent;background:none;text-align:center;color:#132e4b;font:700 clamp(.69rem,1.6vw,.88rem)/1.12 system-ui}
+.desktop-folders .folder-icon{font-size:2rem;pointer-events:none;transform:perspective(100px) rotateX(-8deg);box-shadow:0 4px 6px #29467b44}
+.desktop-folders button:hover,.desktop-folders button[aria-pressed=true]{border-color:#85a9d8;background:linear-gradient(#fff,#d6ecff 47%,#b6d8f8 49%,#e9f2ff);color:#143b72}
+@media(max-width:520px){.desktop-folders{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-folders button{min-height:61px;gap:7px}.desktop-folders .folder-icon{font-size:1.55rem}}
+.scene[data-has-proof] .preview-proof{opacity:0}
+.desk-slip{position:absolute;z-index:1;left:57.1%;top:42.9%;width:27%;height:20.1%;overflow:hidden;clip-path:polygon(14% 0,81% 0,100% 100%,0 100%);pointer-events:none;container-type:inline-size}
+.slip-paper{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:4%;padding:4% 13%;text-align:center;color:#201824;background:repeating-linear-gradient(3deg,#fcf0d6 0 5px,#f2e3c8 6px,#fcf0d6 7px 12px);box-shadow:inset 0 5px 12px #27162665;animation:desk-feed 950ms cubic-bezier(.18,.74,.24,1) both}
+.slip-paper strong{font:900 clamp(.5rem,8cqw,1.9rem)/.95 Impact,'Arial Black',sans-serif;letter-spacing:.035em;text-transform:uppercase;overflow-wrap:anywhere}
+.slip-paper small{font:750 clamp(.33rem,3.4cqw,.78rem)/1.05 var(--mono);letter-spacing:.03em}
+.slip-paper .swatches{width:38%;height:clamp(2px,2cqw,8px)}
+@keyframes desk-feed{from{transform:translateY(-103%)}to{transform:none}}
+.scene[data-has-proof] .hot.press{z-index:2;height:46%;padding:1%;justify-content:center}
+.scene[data-has-proof] .hot.press b{position:absolute;top:calc(100% - 3px);left:50%;transform:translateX(-50%);color:#201522;background:#fdf3df;border-color:#201522;text-shadow:none}
+.station-line{min-height:0;margin:0 0 22px;color:var(--muted);text-align:center;font-size:.9rem}
+.proof-dossier{position:relative;margin:0 0 24px;padding:clamp(16px,4vw,43px);background:#f9efdc;color:#251f28;border:1px solid #ac987b;box-shadow:7px 7px 0 #0b0911;scroll-margin-top:14px}
+.proof-dossier:before{content:"";display:block;height:5px;background:linear-gradient(90deg,#00acc2 25%,#e52d8d 25% 50%,#efd338 50% 75%,#222029 75%);margin-bottom:14px}
+.proof-dossier:focus-visible{outline:3px solid var(--y);outline-offset:4px}
+.docket{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#493652;font-size:.72rem;margin-bottom:10px;flex-wrap:wrap}
+.proof-dossier h2{font:900 clamp(2rem,7vw,5.2rem)/.95 Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.proof-dossier>p{margin:.65em 0 1em;max-width:60ch;color:#4b3b4e}
+.proof-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.proof-projects article{color:#251f28;background:#fffaf0;border:1px solid #c1b099}
+.proof-projects h3{line-height:1.2}.proof-projects p{font-size:.84rem;color:#4b3b4e;margin:.32rem 0 .65rem}
+.proof-projects .link,.proof-dossier>.link,.docket button{color:#23182a;background:#fffaf0;border:1px solid #725d70;border-radius:2px}
+.proof-projects .link:hover,.proof-dossier>.link:hover,.docket button:hover{background:#d5f7f1;border-color:#2c575e}
+.proof-projects a:focus-visible,.proof-dossier>.link:focus-visible,.docket button:focus-visible{outline-color:#174575}
+
+
+.stage3d{aspect-ratio:16/9;min-height:245px;background:#161729}
+#room3d{width:100%;height:100%;position:absolute;inset:0;display:block}
+.stage3d .hot.mac,.stage3d .hot.press,.stage3d[data-has-proof] .hot.press{width:max-content;height:auto;padding:0;transform:translate(-50%,-50%);z-index:2;display:block;outline-offset:3px;border-radius:2px;filter:none}
+.stage3d .hot b,.stage3d[data-has-proof] .hot.press b{position:static;transform:none;display:block;margin:0;min-height:30px;align-content:center;background:#1a1826;color:inherit;border-color:currentColor;padding:5px 8px;letter-spacing:.01em;box-shadow:2px 3px #090713}
+.stage3d .hot.mac b{color:#aef7ee}.stage3d .hot.press b{color:#ffc3df}
+.stage3d .hot.mac:not([style]),.stage3d .hot.press:not([style]){visibility:hidden}
+.stage3d .stamp{top:10px;bottom:auto;color:#ddd4e1}
+.camera-bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+.camera-bar .mono{margin-left:auto;color:var(--muted);font-size:.69rem}
+.camera-bar button[aria-pressed=true]{background:#aef7ee;color:#122129;border-color:#aef7ee}
+@media(max-width:560px){.stage3d{min-height:250px}.stage3d .hot b{font-size:.57rem;padding:5px}.camera-bar .mono{width:100%;margin:0}}
+
+</style></head><body><div class="shell">
+<header><a class="mark mono" href="https://www.winstonfulbright.com/">WF / Winston Fulbright</a><nav aria-label="Portfolio navigation"><a href="https://www.winstonfulbright.com/#wf-work">Selected Work</a><a href="https://www.winstonfulbright.com/#wf-resume">Résumé</a><a id="quick-link" href="#quick">Quick index</a></nav></header>
+<main><div class="intro"><div><div class="eyebrow">Studio experiment / 004</div><h1>The Pressroom</h1></div><p>Open a folder on the iMac, then watch the printer feed out its title card in 3D.</p></div>
+<div class="scene stage3d" id="scene">
+<canvas id="room3d" aria-hidden="true"></canvas>
+<button class="hot mac" data-open="mac" aria-label="Boot the iMac: portfolio folders"><b>+ Open iMac</b></button>
+<button class="hot press" data-open="print" aria-label="Read the printer output"><b>+ View printout</b></button>
+<span class="stamp mono">Study 004 / 3D desk</span></div>
+<div class="camera-bar" id="camera-controls" aria-label="Camera angles">
+<button class="chip" type="button" data-camera="desk" aria-pressed="true">Wide view</button>
+<button class="chip" type="button" data-camera="mac" aria-pressed="false">iMac close-up</button>
+<button class="chip" type="button" data-camera="press" aria-pressed="false">Printer close-up</button>
+<span class="mono" id="camera-label" aria-live="polite">Wide view</span>
+</div>
+<noscript><p>The interactive desk needs JavaScript. The quick index below links directly to the work.</p></noscript>
+<div class="stations"><button class="station" data-open="mac"><b>01</b> The Mac<small>All portfolio folders</small></button><button class="station" data-open="print"><b>02</b> The printer<small>Read the latest printout</small></button></div>
+<p class="station-line" id="print-status" role="status"></p>
+<section id="printed" class="proof-dossier" aria-labelledby="printed-title" tabindex="-1" hidden>
+<div class="docket mono"><span id="print-id"></span><button class="chip" id="choose-another" type="button">Choose another folder</button></div>
+<h2 id="printed-title"></h2><p id="printed-copy"></p><a class="link" id="printed-more" target="_blank" rel="noopener noreferrer"></a>
+<div class="proof-projects" id="proof-projects"></div>
+</section>
+<details id="quick"><summary>Quick index · skip the desk</summary><div class="quick-cols"><ul><li><a href="https://www.winstonfulbright.com/work/printscale/">PrintScale</a></li><li><a href="https://www.winstonfulbright.com/work/spoolhouse/">Spoolhouse</a></li><li><a href="https://deadblock.humbleoffering69420.chatgpt.site/">Survive skATL</a></li><li><a href="https://pacjack-arcade.humbleoffering69420.chatgpt.site/">PacJack</a></li></ul><ul><li><a href="https://www.winstonfulbright.com/in-the-american-south/">In the American South</a></li><li><a href="https://www.winstonfulbright.com/flowers-glitch/">Flowers Interrupted</a></li><li><a href="https://www.winstonfulbright.com/work/big-ass-biscuits/">Big Ass Biscuits</a></li><li><a href="https://www.winstonfulbright.com/work/perfecpress/">PerfecPress</a></li></ul></div></details>
+</main><footer>Approval preview / Project samples by Winston Fulbright</footer></div>
+<dialog id="mac" aria-labelledby="mac-title">
+  <div class="g3-body">
+    <div class="aqua-outer">
+      <div class="aqua-menu"><strong>◆ Finder</strong><span>Pressroom Desktop</span><span class="era">Aqua Edition · 2001</span></div>
+      <div class="aqua-wall">
+        <div class="finder">
+          <div class="finder-bar"><div class="traffic"><button class="aqua-close closer" type="button" aria-label="Close Finder and return to the desk">×</button><i aria-hidden="true"></i><i aria-hidden="true"></i></div><h2 id="mac-title">Winston’s Projects</h2><button class="aqua-back closer" type="button">Back to desk</button></div>
+          <div class="desktop-layout">
+<p>Click a folder to send its title card to the printer.</p>
+<ul class="desktop-folders" id="folders" aria-label="Portfolio section folders"></ul>
+</div>
+<div class="finder-foot" id="finder-count">Portfolio folders</div>
+        </div>
+      </div>
+    </div>
+    <div class="g3-chin" aria-hidden="true"><span>PRESSROOM / G3</span><span class="g3-vents"></span><span class="g3-light"></span></div>
+  </div>
+</dialog>
+<script>
+'use strict';
+const base='https://www.winstonfulbright.com', $=s=>document.querySelector(s), scene=$('#scene'), mac=$('#mac');
+const sections=[
+ {name:'Print Production',desc:'From incoming artwork to a finished press sheet: imposition, production testing, and the tools that make the work easier.',loc:'/work/printscale/',more:'Read the PrintScale case study',projects:[
+  ['PrintScale','A browser tool for imposition, bleed, and duplex output.','printscale-case-study-before-after-0b5fd411d.webp','/work/printscale/','Case study'],
+  ['PerfecPress','Hands-on material testing and product development for garment decoration.','legacy-design-perfecpress-htv-800.webp','/work/perfecpress/','Case study']]},
+ {name:'Apps & Interactive',desc:'Tools for printing, listening, and making music in the browser, plus a developing preschool show.',loc:'/#wf-play',more:'View all interactive projects',projects:[
+  ['PrintScale','Make a print-ready sheet in the browser.','printscale-case-study-before-after-0b5fd411d.webp','/work/printscale/','Case study','https://winman9999.github.io/printscale/'],
+  ['Spoolhouse','A cassette-inspired listening room built around a real band.','spoolhouse-player.jpg','/work/spoolhouse/','Case study','https://spoolhouse-tape-deck.humbleoffering69420.chatgpt.site/'],
+  ['Twin Pan Studio','Play a virtual steel pan, add effects, and build a loop.','card-twin-pan.webp','https://twin-pan-studio.humbleoffering69420.chatgpt.site','Play demo'],
+  ['Winston’s World','A preschool show concept built around music and handmade sets.','winstons-world-stage-d86988d0e.jpg','/#wf-play','View project']]},
+ {name:'Games',desc:'Four browser games across strategy, arcade, action, and narrative. Open a demo or read about the design on the portfolio.',loc:'/#wf-games',more:'Explore the game projects',projects:[
+  ['Gundam Tower Defense','Manage the clock, build your defense, and take squads through fan-made campaigns.','card-gundam.webp','https://gundam-frontline-defense.humbleoffering69420.chatgpt.site/','Play demo'],
+  ['PacJack','A quick arcade demo built for keyboard play.','card-pacjack.webp','https://pacjack-arcade.humbleoffering69420.chatgpt.site/','Play demo'],
+  ['Survive skATL','Skate through Atlanta and defend your safehouse.','card-skatl.webp','https://deadblock.humbleoffering69420.chatgpt.site/','Play demo'],
+  ['Messiah Simulator','A pixel-art narrative RPG set in Roman-occupied Galilee.','card-messiah.webp','https://winman9999.github.io/messiah-simulator/','Play demo']]},
+ {name:'Graphic Design',desc:'Restaurant branding, art direction, and production design for work that shows up in the real world.',loc:'/#wf-work',more:'View the design & photo gallery',projects:[
+  ['Big Ass Biscuits','From comic-book inspiration to a brand with three logo lockups and restaurant applications.','babs-approved.webp','/work/big-ass-biscuits/','Case study'],
+  ['PerfecPress','How trend research and wash testing shaped the Ombré Glitter product launch.','legacy-design-perfecpress-htv-800.webp','/work/perfecpress/','Case study']]},
+ {name:'Photography',desc:'Large-format film portraits, fashion, and experimental images made by running image data through audio effects.',loc:'/photography/',more:'Browse the photography archive',projects:[
+  ['In the American South','Large-format film portraits influenced by Richard Avedon.','photo-in-the-american-south-720.webp','/in-the-american-south/','View series'],
+  ['Flowers Interrupted','Image data distorted with audio effects in Audacity.','photo-flowers-glitch-720.webp','/flowers-glitch/','View series']]},
+ {name:'About',desc:'Meet Winston Fulbright, a Georgia-based designer, photographer, and maker with a background in art direction and print production.',loc:'/#wf-about',more:'Read about Winston'},
+ {name:'Résumé',desc:'A quick route to Winston’s work history, creative skills, and résumé.',loc:'/#wf-resume',more:'View the résumé section'},
+ {name:'Contact',desc:'Get in touch about work in design, photography, print, or creative technology.',loc:'/#wf-contact',more:'View contact options'}
+];
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
+function url(href){return href.startsWith('/')?base+href:href}
+function link(txt,href){const a=el('a','link',txt+' ↗');a.href=url(href);a.target='_blank';a.rel='noopener noreferrer';return a}
+let opener,selected=-1,job=0,printing=false;
+function openMac(from){opener=from;mac.showModal();($('#folders button[aria-pressed="true"]')||$('#folders button'))?.focus()}
+function lookAtPrint(){const sheet=$('#printed');sheet.focus({preventScroll:true});sheet.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function queuePrint(i){
+ const s=sections[i];if(!s)return;
+ selected=i;job++;
+ const ticket=String(job).padStart(3,'0');
+ scene.dataset.hasProof='';
+ $('#print-id').textContent='WF / Output tray / Proof '+ticket;
+ $('#printed-title').textContent=s.name;$('#printed-copy').textContent=s.desc;
+ const more=$('#printed-more');more.href=url(s.loc);more.textContent=s.more+' ↗';
+ const cards=$('#proof-projects');cards.replaceChildren();cards.hidden=!s.projects?.length;
+ for(const [name,desc,imgfile,href,label,demo] of (s.projects||[])){
+  const card=el('article'),img=el('img','thumb'),copy=el('div','copy');
+  img.src=base+'/assets/'+imgfile;img.alt=name+' project preview';img.loading='lazy';img.decoding='async';
+  copy.append(el('h3','',name),el('p','',desc),link(label,href));if(demo)copy.append(link('Launch demo',demo));
+  card.append(img,copy);cards.append(card);
+ }
+ $('#printed').hidden=false;
+ $('#print-status').textContent='Printed: '+s.name+'. Select the printer to read the card.';
+ for(const [k,b] of Array.from($('#folders').children).entries())b.firstElementChild.setAttribute('aria-pressed',String(k===i));
+ printing=true;mac.close();
+ document.dispatchEvent(new CustomEvent('pressroom:print',{detail:{title:s.name}}));
+ const trigger=$('.hot.press');
+ trigger.focus({preventScroll:true});
+ scene.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+for(const [i,s] of sections.entries()){
+ const item=el('li'),b=el('button'),icon=el('span','folder-icon');
+ b.type='button';icon.setAttribute('aria-hidden','true');b.setAttribute('aria-pressed','false');
+ b.append(icon,el('span','',s.name));b.addEventListener('click',()=>queuePrint(i));item.append(b);$('#folders').append(item);
+}
+$('#finder-count').textContent=sections.length+' portfolio folders';
+document.querySelectorAll('[data-open="mac"]').forEach(b=>b.addEventListener('click',()=>openMac(b)));
+document.querySelectorAll('[data-open="print"]').forEach(b=>b.addEventListener('click',()=>{if(selected<0)openMac(b);else lookAtPrint()}));
+$('#choose-another').addEventListener('click',e=>openMac(e.currentTarget));
+mac.querySelectorAll('.closer').forEach(b=>b.addEventListener('click',()=>mac.close()));
+mac.addEventListener('close',()=>{if(printing){printing=false;$('.hot.press').focus({preventScroll:true})}else opener?.focus({preventScroll:true})});
+$('#quick-link').onclick=()=>{$('#quick').open=true};
+</script><script>
+(()=>{
+'use strict';
+const c=document.querySelector('#room3d'),stage=c.closest('.scene');
+const ctx=c.getContext('2d');
+const camLabel=document.querySelector('#camera-label');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const cams={desk:[-.19,.29,0,0,1],mac:[.19,.18,-1.34,.38,1.26],press:[-.24,.35,1.45,.09,1.26]};
+const buttons=Array.from(document.querySelectorAll('[data-camera]'));
+if(!ctx){stage.hidden=true;document.querySelector('#camera-controls').hidden=true;return}
+let camera=[...cams.desk],goal=[...camera],raf=0,last=0,feed=1,title='',w=0,h=0,pickTargets={};
+const tones={teal:['#379a9b','#164451','#6adae1','#0d333b','#88e6e4','#1a5459'],cream:['#c5c5b4','#9d9c8c','#e6e5cc','#535c5d','#b6b19a','#c8c3ac'],purple:['#3a2d4e','#2a2140','#73526e','#322038','#5b4565','#442b4b'],paper:['#f5e6bd','#f0e4c6','#fff2d7','#a38b76','#bcaa90','#938876']};
+const mix=(x,y,t)=>x+(y-x)*t;
+function choose(view){
+ goal=[...cams[view]];
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.camera===view)));
+ camLabel.textContent={desk:'Wide view',mac:'iMac close-up',press:'Printer close-up'}[view];
+ if(reduced.matches)camera=[...goal];
+ for(const b of stage.querySelectorAll('[data-open]')) b.hidden=view!=='desk'&&b.dataset.open!==view;
+ request();
+}
+buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.camera)));
+document.querySelectorAll('[data-open="mac"]').forEach(b=>b.addEventListener('click',()=>choose('mac')));
+stage.querySelector('[data-open="print"]').addEventListener('click',()=>{if(title)choose('press')});
+document.addEventListener('pressroom:print',e=>{title=e.detail.title;feed=reduced.matches?1:0;choose('press')});
+reduced.addEventListener('change',()=>{if(reduced.matches){camera=[...goal];feed=1;request()}});
+const v=(x,y,z)=>[x,y,z];
+function project(p){
+ const [yaw,pitch,tx,ty,zoom]=camera, x=p[0]-tx,y=p[1]-ty,z=p[2];
+ const X=x*Math.cos(yaw)-z*Math.sin(yaw), Z=x*Math.sin(yaw)+z*Math.cos(yaw);
+ const Y=y*Math.cos(pitch)-Z*Math.sin(pitch), D=y*Math.sin(pitch)+Z*Math.cos(pitch);
+ const scale=Math.min(w/9.25,h/5.0)*zoom*9/(9-D);
+ return [w*.5+X*scale,h*.55-Y*scale,D];
+}
+let faces=[];
+function face(pts,color,decoration){const proj=pts.map(project),depth=proj.reduce((s,p)=>s+p[2],0)/proj.length;faces.push({pts:proj,color,depth,decoration})}
+function box(x,y,z,a,b,d,colors,front,top){
+ const X=x+a,Y=y+b,Z=z+d;
+ const p=[v(x,y,z),v(X,y,z),v(X,Y,z),v(x,Y,z),v(x,y,Z),v(X,y,Z),v(X,Y,Z),v(x,Y,Z)];
+ const quads=[[4,5,6,7],[0,3,2,1],[3,7,6,2],[0,1,5,4],[1,2,6,5],[0,4,7,3]];
+ quads.forEach((q,i)=>{const normal=[v(0,0,1),v(0,0,-1),v(0,1,0),v(0,-1,0),v(1,0,0),v(-1,0,0)][i];
+  const n=q[0],center=p[n],distance=(camera[2]+9*Math.sin(camera[0])-center[0])*normal[0]+(camera[3]+9*Math.sin(camera[1])-center[1])*normal[1]+(9*Math.cos(camera[1])*Math.cos(camera[0])-center[2])*normal[2];
+  if(distance>0)face(q.map(j=>p[j]),colors[i],i===0?front:i===2?top:null)});
+}
+function rr(x,y,a,b,r,z){
+ const pts=[];for(const [cx,cy,start] of [[x+a-r,y+r,-90],[x+a-r,y+b-r,0],[x+r,y+b-r,90],[x+r,y+r,180]])for(let i=0;i<=4;i++){
+  const t=(start+22.5*i)*Math.PI/180;pts.push(v(cx+r*Math.cos(t),cy+r*Math.sin(t),z));
+ }return pts;
+}
+function monitor(){
+ const loops=[rr(-2.32,-.92,1.72,1.81,.41,-1.12),rr(-2.56,-1.06,2.22,2.08,.42,-.56),rr(-2.62,-1.12,2.34,2.20,.37,.12),rr(-2.54,-1.04,2.18,2.03,.29,.41)];
+ for(let k=0;k<loops.length-1;k++)for(let i=0;i<loops[k].length;i++){
+  const j=(i+1)%loops[k].length;
+  const [x,y]=loops[k][i], nx=x+1.45, ny=y+.13;
+  // The side segments on the far side of the body are occluded by the front bezel.
+  const f=ny>.25?k===0?'#376f81':'#69c9c8':nx<-.3?k===0?'#163848':'#297c88':'#215968';
+  face([loops[k][i],loops[k][j],loops[k+1][j],loops[k+1][i]], f);
+ }
+ face(loops[3], '#d1d9c2',(g,b)=>{g.fillStyle='#779696';g.fillRect(.36,.86,.28,.035);g.fillStyle='#1e5d5c';g.fillRect(.38,.87,.24,.012);g.fillStyle='#abffc0';g.beginPath();g.arc(.8,.87,.024,0,Math.PI*2);g.fill();});
+ const screen=rr(-2.23,-.56,1.56,1.28,.165,.436),plane=[v(-2.23,-.56,.436),v(-.67,-.56,.436),v(-.67,.72,.436),v(-2.23,.72,.436)];
+ face(screen,'#274b7b',(g)=>{
+  const grd=g.createLinearGradient(0,0,.96,1);grd.addColorStop(0,'#182359');grd.addColorStop(.65,'#2050a5');grd.addColorStop(1,'#20a1c0');g.fillStyle=grd;g.fillRect(0,0,1,1);
+  g.fillStyle='#e3eff5';g.fillRect(0,.105,1,.1);g.fillStyle='#25415e';g.font='700 .065px sans-serif';g.fillText('◆  Finder     Pressroom',.09,.176);
+  g.fillStyle='#84d9fa';for(let x of [.19,.43,.67]){g.fillRect(x,.39,.16,.14);g.fillRect(x,.355,.075,.055)} g.fillStyle='#f8fcff';g.font='700 .074px sans-serif';g.fillText('PORTFOLIO',.278,.697);
+ },plane);
+}
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ const sky=ctx.createRadialGradient(w*.62,h*.18,0,w*.55,h*.4,Math.max(w,h)*.67);
+ sky.addColorStop(0,'#443453');sky.addColorStop(.49,'#1c2036');sky.addColorStop(1,'#101421');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ const stars=Math.floor(w/12);
+ for(let i=0;i<stars;i++){const x=(i*167.81)%w,y=(i*79.69)%(h*.68);ctx.fillStyle=i%4===0?'#9bd9dc70':'#e1b6e547';ctx.fillRect(x,y,i%6===0?2:1,1)}
+ faces=[];
+ box(-3.66,-1.39,-1.78,7.32,.22,3.75,tones.purple,null,(g)=>{
+  g.fillStyle='#e57bbd22';g.fillRect(0,0,1,1);
+  g.fillStyle='#30becf36';g.fillRect(0,0,.53,1);
+  for(let j=0;j<13;j++){g.fillStyle=j%2?'#dbc6dc14':'#10283e2c';g.fillRect(0,j/13,1,.008)}
+ });
+ box(-2.61,-1.164,-.85,2.25,.14,1.0,tones.teal);
+ monitor();
+ box(-2.55,-1.151,.83,2.05,.097,.59,tones.cream,null,g=>{for(let y=0;y<4;y++)for(let x=0;x<13;x++){g.fillStyle=(x+2*y)%7===0?'#818d8f':'#eef0d9';g.fillRect(.035+x*.072,.065+y*.221,.058,.14)}});
+ box(-.33,-1.151,.91,.27,.089,.4,tones.teal,null,g=>{g.fillStyle='#bbcfc8';g.fillRect(.47,0,.06,.48)});
+ box(.34,-1.164,-1.03,2.9,1.24,1.43,tones.cream,g=>{
+  g.fillStyle='#707771';g.fillRect(.036,.36,.928,.035);
+  g.fillStyle='#192128';g.fillRect(.10,.47,.8,.34);
+  g.fillStyle='#101019';g.fillRect(.12,.492,.76,.17);
+  g.fillStyle='#ffd778';g.fillRect(.835,.2,.088,.094);
+  g.fillStyle='#525d64';g.fillRect(.105,.212,.28,.023);
+ },g=>{for(let i=0;i<7;i++){g.fillStyle='#868879';g.fillRect(.69+i*.033,.16,.015,.47)}});
+ box(.61,-1.16,.39,2.37,.14,1.16,tones.cream);
+ for(let i=0;i<2;i++)box(-.11+i*.66,-1.163,1.21,.56,.014,.49,tones.paper,null,g=>{
+  ['#0f9eac','#d9408c','#efbf22','#433342'].forEach((x,j)=>{g.fillStyle=x;g.fillRect(.15+j*.173,.13,.135,.14)});
+  g.fillStyle='#3e3650';g.fillRect(.15,.4,.69,.063);g.fillRect(.15,.54,.58,.046);g.fillRect(.15,.66,.67,.038);
+ });
+ if(title){
+  const end=.435+1.22*feed;
+  const paper=[v(.81,-.75,.431),v(2.77,-.75,.431),v(2.77,mix(-.75,-1.007,feed),end),v(.81,mix(-.75,-1.007,feed),end)];
+  face(paper,'#fae8bd',(g)=>{
+   g.fillStyle='#31213a';g.font='800 .11px sans-serif';g.fillText('WF / PRESSROOM',.105,.25);
+   g.font=(title.length>12?'900 .123px':'900 .17px')+' sans-serif';g.fillText(title.toUpperCase(),.105,.56,.8);
+   ['#0dabb8','#e02c86','#dfb918','#222029'].forEach((x,j)=>{g.fillStyle=x;g.fillRect(.11+j*.084,.71,.075,.075)});
+  });
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ for(const f of faces){
+  const q=f.pts;
+  ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);q.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=f.color;ctx.fill();
+  if(!f.decoration)continue;
+  const a=q.reduce((acc,p)=>[Math.min(acc[0],p[0]),Math.min(acc[1],p[1]),Math.max(acc[2],p[0]),Math.max(acc[3],p[1])],[Infinity,Infinity,-Infinity,-Infinity]);
+  ctx.save();ctx.clip();ctx.translate(a[0],a[1]);ctx.scale(a[2]-a[0],a[3]-a[1]);f.decoration(ctx,a);ctx.restore();
+ }
+ pickTargets={mac:project(v(-1.52,-.78,.76)),press:project(v(1.83,-1.04,1.54))};
+ for(const b of stage.querySelectorAll('[data-open]')){
+  const p=pickTargets[b.dataset.open];if(!p)continue;
+  b.style.left=Math.max(45,Math.min(w-45,p[0]))+'px';
+  b.style.top=Math.max(39,Math.min(h-18,p[1]))+'px';
+ }
+}
+function loop(t){
+ raf=0;const dt=Math.min(38,last?t-last:16);last=t;
+ let moving=false;
+ for(let i=0;i<camera.length;i++){camera[i]=mix(camera[i],goal[i],Math.min(1,dt*.012));if(Math.abs(camera[i]-goal[i])>.001)moving=true;else camera[i]=goal[i]}
+ if(feed<1){feed=Math.min(1,feed+dt/850);moving=true}
+ draw();if(moving)request();else last=0;
+}
+function request(){if(!raf)raf=requestAnimationFrame(loop)}
+function size(){
+ const r=c.getBoundingClientRect();w=r.width;h=r.height;
+ if(!w||!h)return;
+ const ratio=Math.min(2,window.devicePixelRatio||1);
+ c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);request();
+}
+new ResizeObserver(size).observe(c);size();choose('desk');
+})();
+
+</script></body></html>
