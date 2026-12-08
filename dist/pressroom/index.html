@@ -84,10 +84,35 @@ article{background:#15141d;border:1px solid var(--rule);overflow:hidden}article 
 .proof-projects .link:hover,.proof-dossier>.link:hover,.docket button:hover{background:#d5f7f1;border-color:#2c575e}
 .proof-projects a:focus-visible,.proof-dossier>.link:focus-visible,.docket button:focus-visible{outline-color:#174575}
 
+
+/* Pressroom v4: optical media and a recoverable desk Easter egg */
+.g3-chin{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,32%) 8px;gap:8px}
+.g3-chin>span:first-child{font-size:clamp(.53rem,1.3vw,.7rem)}
+.optical{height:20px;position:relative;isolation:isolate;overflow:visible}
+.optical-slot{position:absolute;inset:6px 0 7px;border-radius:7px;background:#091525;box-shadow:0 1px 2px #bffdf9,inset 0 1px 3px #02070a;z-index:1}
+.disc{position:absolute;z-index:2;left:50%;top:10px;width:clamp(43px,11vw,108px);aspect-ratio:1;opacity:0;border-radius:50%;background:radial-gradient(circle,transparent 0 7%,#7153a5 8% 9%,#ebf5fb 10% 20%,transparent 21%),conic-gradient(from 20deg,#f5f8fe,#a7dcec,#f7b4ea,#f9ffca,#82d4d3,#f4f3fa,#a3a6f0,#f5f8fe);box-shadow:inset 0 0 0 1px #fff9,0 5px 9px #06202aad;pointer-events:none}
+#mac.is-loading .disc{animation:insert-disc 920ms cubic-bezier(.26,.7,.2,1) both}
+#mac.is-loading .g3-light{background:#fff5aa;box-shadow:0 0 10px 3px #ffdd828c;border-radius:50%}
+@keyframes insert-disc{0%{opacity:0;transform:translate(-45%,-50%) rotateX(27deg) rotate(-25deg) scale(.83)}20%{opacity:1;transform:translate(-50%,-22%) rotateX(46deg) rotate(-15deg)}55%{opacity:1;transform:translate(-50%,-28%) rotateX(59deg) rotate(9deg)}90%{opacity:1;transform:translate(-50%,-48%) rotateX(88deg) scale(.85)}100%{opacity:0;transform:translate(-50%,-48%) rotateX(89deg) scale(.78)}}
+#mac .desktop-folders button[aria-disabled=true]{cursor:progress}
+#mac .desktop-folders button.is-reading{background:#d7f9ff;border-color:#3289a5}
+.finder-foot{min-height:1.65rem}
+.desk-switch{position:absolute;z-index:3;bottom:7%;left:3%;display:flex;gap:7px;align-items:center;min-height:44px;padding:4px 9px;border:1px solid #9d7855;border-radius:4px;box-shadow:0 3px 0 #0e0b12;background:#251d21;color:#ffdf9d;font:800 clamp(.59rem,1.35vw,.78rem) var(--mono);letter-spacing:.055em}
+.desk-switch:before{content:"";width:12px;height:12px;border:1px solid #ff9e85;border-radius:50%;background:radial-gradient(circle at 42% 30%,#fd8e8b,#c83337 63%,#801328);box-shadow:0 0 7px #e55c6977}
+.desk-switch:hover{border-color:#ffbc83;background:#3e2428}
+#prank{width:min(90%,510px);padding:clamp(17px,5vw,34px);border:2px solid #ffad88;background:#120e16;color:#fff0da;box-shadow:0 0 48px #f95e5b36}
+#prank::backdrop{background:#0a080ef5;backdrop-filter:none}
+#prank h2{margin:9px 0 5px;font:850 clamp(1.35rem,5vw,2.25rem)/1.1 var(--mono);text-transform:uppercase}
+#prank .eyebrow{color:#ffad88}#prank[data-phase=done]{border-color:#8de4d9;box-shadow:0 0 42px #6de0cb33}#prank[data-phase=done] .eyebrow{color:#9beee1}
+#prank .counter{margin:.22em 0;line-height:1;font:900 clamp(2.2rem,10vw,5.3rem) var(--mono);color:#ffad88;font-variant-numeric:tabular-nums}
+.prank-meter{height:6px;margin:10px 0 15px;background:#38252d}.prank-meter span{display:block;height:100%;background:#ffad88;transform-origin:left;transform:scaleX(var(--left,1));transition:transform .23s ease-out}
+#prank p{margin-bottom:15px;color:#e8d7da}
+#prank button{min-height:44px;background:#241c26;border:1px solid #bd8c7b;color:#fff0da}
+@media(max-width:560px){.desk-switch{bottom:3%;padding-inline:6px;min-height:36px}}
 </style></head><body><div class="shell">
 <header><a class="mark mono" href="https://www.winstonfulbright.com/">WF / Winston Fulbright</a><nav aria-label="Portfolio navigation"><a href="https://www.winstonfulbright.com/#wf-work">Selected Work</a><a href="https://www.winstonfulbright.com/#wf-resume">Résumé</a><a id="quick-link" href="#quick">Quick index</a></nav></header>
-<main><div class="intro"><div><div class="eyebrow">Studio experiment / 001</div><h1>The Pressroom</h1></div><p>Open a folder on the iMac. The printer pulls a title card so you can explore the work.</p></div>
-<div class="scene" id="scene"><div class="plate" aria-hidden="true"><span class="preview-proof"></span></div><div id="desk-slip" class="desk-slip" aria-hidden="true" hidden></div><button class="hot mac" data-open="mac" aria-label="Boot the iMac: portfolio folders"><b>+ Boot the iMac</b></button><button class="hot press" data-open="print" aria-label="Read the printer output"><b>+ View printout</b></button><span class="stamp mono">iMac study / 003</span></div>
+<main><div class="intro"><div><div class="eyebrow">Studio experiment / 001</div><h1>The Pressroom</h1></div><p>Pick a folder to load its CD. The printer rolls out a title card for the work.</p></div>
+<div class="scene" id="scene"><div class="plate" aria-hidden="true"><span class="preview-proof"></span></div><div id="desk-slip" class="desk-slip" aria-hidden="true" hidden></div><button class="hot mac" data-open="mac" aria-label="Boot the iMac: portfolio folders"><b>+ Boot the iMac</b></button><button class="hot press" data-open="print" aria-label="Read the printer output"><b>+ View printout</b></button><button class="desk-switch" type="button" id="dont-touch" aria-haspopup="dialog">DO NOT TOUCH</button><span class="stamp mono">iMac study / 004</span></div>
 <div class="stations"><button class="station" data-open="mac"><b>01</b> The Mac<small>All portfolio folders</small></button><button class="station" data-open="print"><b>02</b> The printer<small>Read the latest printout</small></button></div>
 <p class="station-line" id="print-status" role="status"></p>
 <section id="printed" class="proof-dossier" aria-labelledby="printed-title" tabindex="-1" hidden>
@@ -105,15 +130,23 @@ article{background:#15141d;border:1px solid var(--rule);overflow:hidden}article 
         <div class="finder">
           <div class="finder-bar"><div class="traffic"><button class="aqua-close closer" type="button" aria-label="Close Finder and return to the desk">×</button><i aria-hidden="true"></i><i aria-hidden="true"></i></div><h2 id="mac-title">Winston’s Projects</h2><button class="aqua-back closer" type="button">Back to desk</button></div>
           <div class="desktop-layout">
-<p>Click a folder to send its title card to the printer.</p>
+<p>Pick a folder to load its CD and print a title card.</p>
 <ul class="desktop-folders" id="folders" aria-label="Portfolio section folders"></ul>
 </div>
-<div class="finder-foot" id="finder-count">Portfolio folders</div>
+<div class="finder-foot" id="finder-count" role="status">Portfolio folders</div>
         </div>
       </div>
     </div>
-    <div class="g3-chin" aria-hidden="true"><span>PRESSROOM / G3</span><span class="g3-vents"></span><span class="g3-light"></span></div>
+    <div class="g3-chin" aria-hidden="true"><span>PRESSROOM / G3</span><span class="optical"><span class="optical-slot"></span><span class="disc"></span></span><span class="g3-light"></span></div>
   </div>
+</dialog>
+<dialog id="prank" aria-labelledby="prank-title">
+ <div class="eyebrow mono" id="prank-kicker">Pressroom firmware · Warning</div>
+ <h2 id="prank-title">Self-destruct initiated</h2>
+ <div class="counter" id="prank-count" aria-hidden="true">00:05</div>
+ <div class="prank-meter" id="prank-meter" aria-hidden="true"><span></span></div>
+ <p id="prank-status" role="status">Fictional self-destruct sequence. Five seconds remaining.</p>
+ <button id="prank-exit" class="chip" type="button">Abort sequence</button>
 </dialog>
 <script>
 'use strict';
@@ -145,7 +178,57 @@ const sections=[
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
 function url(href){return href.startsWith('/')?base+href:href}
 function link(txt,href){const a=el('a','link',txt+' ↗');a.href=url(href);a.target='_blank';a.rel='noopener noreferrer';return a}
-let opener,selected=-1,job=0,printing=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let opener,selected=-1,job=0,printing=false,loadTimer=0,loadRun=0;
+function resetDrive(){
+ clearTimeout(loadTimer);loadTimer=0;loadRun++;mac.classList.remove('is-loading');
+ for(const b of document.querySelectorAll('#folders button')){b.removeAttribute('aria-disabled');b.classList.remove('is-reading')}
+ $('#finder-count').textContent=sections.length+' portfolio folders';
+}
+function closeFinder(){resetDrive();mac.close()}
+function loadDisc(i,button){
+ if(loadTimer||!mac.open)return;
+ const name=sections[i].name;
+ if(reduced.matches){queuePrint(i);return}
+ const run=++loadRun;
+ mac.classList.add('is-loading');
+ for(const b of document.querySelectorAll('#folders button'))b.setAttribute('aria-disabled','true');
+ button.classList.add('is-reading');
+ $('#finder-count').textContent='Reading CD: '+name+'…';
+ loadTimer=setTimeout(()=>{if(run!==loadRun||!mac.open)return;resetDrive();queuePrint(i)},940);
+}
+const prank=$('#prank'),prankButton=$('#dont-touch'),exitPrank=$('#prank-exit');
+let prankTimer=0,prankRun=0;
+function stopPrank(){clearTimeout(prankTimer);prankRun++}
+function startPrank(){
+ if(prank.open)return;
+ stopPrank();
+ prank.dataset.phase='countdown';
+ $('#prank-kicker').textContent='Pressroom firmware · Warning';
+ $('#prank-title').textContent='Self-destruct initiated';
+ $('#prank-status').textContent='The desk is powering down…';
+ $('#prank-count').hidden=$('#prank-meter').hidden=false;
+ exitPrank.textContent='Abort sequence';
+ const end=performance.now()+5000, run=prankRun;
+ function tick(){
+  if(run!==prankRun||!prank.open)return;
+  const remaining=Math.max(0,end-performance.now());
+  $('#prank-count').textContent='00:'+String(Math.ceil(remaining/1000)).padStart(2,'0');
+  $('#prank-meter').style.setProperty('--left',remaining/5000);
+  if(remaining>0){prankTimer=setTimeout(tick,Math.min(100,remaining));return}
+  prank.dataset.phase='done';
+  $('#prank-kicker').textContent='Pressroom firmware · All clear';
+  $('#prank-title').textContent='Just kidding.';
+  $('#prank-status').textContent='The Pressroom lives. Your printout is right where you left it.';
+  $('#prank-count').hidden=$('#prank-meter').hidden=true;
+  exitPrank.textContent='Back to the desk';
+ }
+ prank.showModal();exitPrank.focus();tick();
+}
+prankButton.addEventListener('click',startPrank);
+exitPrank.addEventListener('click',()=>{stopPrank();prank.close()});
+prank.addEventListener('cancel',stopPrank);
+prank.addEventListener('close',()=>{stopPrank();prankButton.focus({preventScroll:true})});
 function openMac(from){opener=from;mac.showModal();($('#folders button[aria-pressed="true"]')||$('#folders button'))?.focus()}
 function lookAtPrint(){const sheet=$('#printed');sheet.focus({preventScroll:true});sheet.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function queuePrint(i){
@@ -177,13 +260,14 @@ function queuePrint(i){
 for(const [i,s] of sections.entries()){
  const item=el('li'),b=el('button'),icon=el('span','folder-icon');
  b.type='button';icon.setAttribute('aria-hidden','true');b.setAttribute('aria-pressed','false');
- b.append(icon,el('span','',s.name));b.addEventListener('click',()=>queuePrint(i));item.append(b);$('#folders').append(item);
+ b.append(icon,el('span','',s.name));b.addEventListener('click',()=>loadDisc(i,b));item.append(b);$('#folders').append(item);
 }
 $('#finder-count').textContent=sections.length+' portfolio folders';
 document.querySelectorAll('[data-open="mac"]').forEach(b=>b.addEventListener('click',()=>openMac(b)));
 document.querySelectorAll('[data-open="print"]').forEach(b=>b.addEventListener('click',()=>{if(selected<0)openMac(b);else lookAtPrint()}));
 $('#choose-another').addEventListener('click',e=>openMac(e.currentTarget));
-mac.querySelectorAll('.closer').forEach(b=>b.addEventListener('click',()=>mac.close()));
+mac.querySelectorAll('.closer').forEach(b=>b.addEventListener('click',closeFinder));
+mac.addEventListener('cancel',resetDrive);
 mac.addEventListener('close',()=>{if(printing){printing=false;$('.hot.press').focus({preventScroll:true})}else opener?.focus({preventScroll:true})});
 $('#quick-link').onclick=()=>{$('#quick').open=true};
 </script></body></html>
