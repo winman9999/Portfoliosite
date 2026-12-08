@@ -52,13 +52,51 @@ article{background:#15141d;border:1px solid var(--rule);overflow:hidden}article 
 @media(max-width:560px){.finder-layout{grid-template-columns:1fr}.finder .filters{display:flex;align-items:center;flex-wrap:wrap;border-right:0;border-bottom:1px solid #a9bad0;padding:5px}.finder-bar{grid-template-columns:minmax(58px,1fr) auto minmax(58px,1fr)}.aqua-menu .era{display:none}}
 @media(max-width:390px){#mac .project-grid{grid-template-columns:1fr}.finder .filters strong{display:none}}
 
+
+/* Desktop to physical printout */
+#mac .desktop-layout{min-width:0;padding:clamp(12px,2.4vw,24px);background:repeating-linear-gradient(0deg,#f7f9fc 0 3px,#f2f6fb 3px 4px)}
+.desktop-layout p{font-size:.85rem;color:#334e6b;margin-bottom:12px}
+.desktop-folders{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,10px)}
+.desktop-folders button{display:grid;width:100%;height:100%;min-width:0;min-height:78px;justify-items:center;align-content:center;gap:10px;padding:8px 3px;border-radius:8px;border:1px solid transparent;background:none;text-align:center;color:#132e4b;font:700 clamp(.69rem,1.6vw,.88rem)/1.12 system-ui}
+.desktop-folders .folder-icon{font-size:2rem;pointer-events:none;transform:perspective(100px) rotateX(-8deg);box-shadow:0 4px 6px #29467b44}
+.desktop-folders button:hover,.desktop-folders button[aria-pressed=true]{border-color:#85a9d8;background:linear-gradient(#fff,#d6ecff 47%,#b6d8f8 49%,#e9f2ff);color:#143b72}
+@media(max-width:520px){.desktop-folders{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-folders button{min-height:61px;gap:7px}.desktop-folders .folder-icon{font-size:1.55rem}}
+.scene[data-has-proof] .preview-proof{opacity:0}
+.desk-slip{position:absolute;z-index:1;left:57.1%;top:42.9%;width:27%;height:20.1%;overflow:hidden;clip-path:polygon(14% 0,81% 0,100% 100%,0 100%);pointer-events:none;container-type:inline-size}
+.slip-paper{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:4%;padding:4% 13%;text-align:center;color:#201824;background:repeating-linear-gradient(3deg,#fcf0d6 0 5px,#f2e3c8 6px,#fcf0d6 7px 12px);box-shadow:inset 0 5px 12px #27162665;animation:desk-feed 950ms cubic-bezier(.18,.74,.24,1) both}
+.slip-paper strong{font:900 clamp(.5rem,8cqw,1.9rem)/.95 Impact,'Arial Black',sans-serif;letter-spacing:.035em;text-transform:uppercase;overflow-wrap:anywhere}
+.slip-paper small{font:750 clamp(.33rem,3.4cqw,.78rem)/1.05 var(--mono);letter-spacing:.03em}
+.slip-paper .swatches{width:38%;height:clamp(2px,2cqw,8px)}
+@keyframes desk-feed{from{transform:translateY(-103%)}to{transform:none}}
+.scene[data-has-proof] .hot.press{z-index:2;height:46%;padding:1%;justify-content:center}
+.scene[data-has-proof] .hot.press b{position:absolute;top:calc(100% - 3px);left:50%;transform:translateX(-50%);color:#201522;background:#fdf3df;border-color:#201522;text-shadow:none}
+.station-line{min-height:0;margin:0 0 22px;color:var(--muted);text-align:center;font-size:.9rem}
+.proof-dossier{position:relative;margin:0 0 24px;padding:clamp(16px,4vw,43px);background:#f9efdc;color:#251f28;border:1px solid #ac987b;box-shadow:7px 7px 0 #0b0911;scroll-margin-top:14px}
+.proof-dossier:before{content:"";display:block;height:5px;background:linear-gradient(90deg,#00acc2 25%,#e52d8d 25% 50%,#efd338 50% 75%,#222029 75%);margin-bottom:14px}
+.proof-dossier:focus-visible{outline:3px solid var(--y);outline-offset:4px}
+.docket{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#493652;font-size:.72rem;margin-bottom:10px;flex-wrap:wrap}
+.proof-dossier h2{font:900 clamp(2rem,7vw,5.2rem)/.95 Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.proof-dossier>p{margin:.65em 0 1em;max-width:60ch;color:#4b3b4e}
+.proof-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.proof-projects article{color:#251f28;background:#fffaf0;border:1px solid #c1b099}
+.proof-projects h3{line-height:1.2}.proof-projects p{font-size:.84rem;color:#4b3b4e;margin:.32rem 0 .65rem}
+.proof-projects .link,.proof-dossier>.link,.docket button{color:#23182a;background:#fffaf0;border:1px solid #725d70;border-radius:2px}
+.proof-projects .link:hover,.proof-dossier>.link:hover,.docket button:hover{background:#d5f7f1;border-color:#2c575e}
+.proof-projects a:focus-visible,.proof-dossier>.link:focus-visible,.docket button:focus-visible{outline-color:#174575}
+
 </style></head><body><div class="shell">
 <header><a class="mark mono" href="https://www.winstonfulbright.com/">WF / Winston Fulbright</a><nav aria-label="Portfolio navigation"><a href="https://www.winstonfulbright.com/#wf-work">Selected Work</a><a href="https://www.winstonfulbright.com/#wf-resume">Résumé</a><a id="quick-link" href="#quick">Quick index</a></nav></header>
-<main><div class="intro"><div><div class="eyebrow">Studio experiment / 001</div><h1>The Pressroom</h1></div><p>Boot up the iMac for apps and games. Pull a proof from the printer for photography and design.</p></div>
-<div class="scene" id="scene"><div class="plate" aria-hidden="true"><span class="preview-proof"></span></div><button class="hot mac" data-open="mac" aria-label="Boot the iMac: apps and games"><b>+ Boot the iMac</b></button><button class="hot press" data-open="print" aria-label="Open the printer: photography and design"><b>+ Pull a proof</b></button><span class="stamp mono">iMac study / 002</span></div>
-<div class="stations"><button class="station" data-open="mac"><b>01</b> The Mac<small>Apps / Games</small></button><button class="station" data-open="print"><b>02</b> The printer<small>Photography / Design</small></button></div>
+<main><div class="intro"><div><div class="eyebrow">Studio experiment / 001</div><h1>The Pressroom</h1></div><p>Open a folder on the iMac. The printer pulls a title card so you can explore the work.</p></div>
+<div class="scene" id="scene"><div class="plate" aria-hidden="true"><span class="preview-proof"></span></div><div id="desk-slip" class="desk-slip" aria-hidden="true" hidden></div><button class="hot mac" data-open="mac" aria-label="Boot the iMac: portfolio folders"><b>+ Boot the iMac</b></button><button class="hot press" data-open="print" aria-label="Read the printer output"><b>+ View printout</b></button><span class="stamp mono">iMac study / 003</span></div>
+<div class="stations"><button class="station" data-open="mac"><b>01</b> The Mac<small>All portfolio folders</small></button><button class="station" data-open="print"><b>02</b> The printer<small>Read the latest printout</small></button></div>
+<p class="station-line" id="print-status" role="status"></p>
+<section id="printed" class="proof-dossier" aria-labelledby="printed-title" tabindex="-1" hidden>
+<div class="docket mono"><span id="print-id"></span><button class="chip" id="choose-another" type="button">Choose another folder</button></div>
+<h2 id="printed-title"></h2><p id="printed-copy"></p><a class="link" id="printed-more" target="_blank" rel="noopener noreferrer"></a>
+<div class="proof-projects" id="proof-projects"></div>
+</section>
 <details id="quick"><summary>Quick index · skip the desk</summary><div class="quick-cols"><ul><li><a href="https://www.winstonfulbright.com/work/printscale/">PrintScale</a></li><li><a href="https://www.winstonfulbright.com/work/spoolhouse/">Spoolhouse</a></li><li><a href="https://deadblock.humbleoffering69420.chatgpt.site/">Survive skATL</a></li><li><a href="https://pacjack-arcade.humbleoffering69420.chatgpt.site/">PacJack</a></li></ul><ul><li><a href="https://www.winstonfulbright.com/in-the-american-south/">In the American South</a></li><li><a href="https://www.winstonfulbright.com/flowers-glitch/">Flowers Interrupted</a></li><li><a href="https://www.winstonfulbright.com/work/big-ass-biscuits/">Big Ass Biscuits</a></li><li><a href="https://www.winstonfulbright.com/work/perfecpress/">PerfecPress</a></li></ul></div></details>
-</main><footer>Approval preview / Portrait and project samples by Winston Fulbright</footer></div>
+</main><footer>Approval preview / Project samples by Winston Fulbright</footer></div>
 <dialog id="mac" aria-labelledby="mac-title">
   <div class="g3-body">
     <div class="aqua-outer">
@@ -66,37 +104,86 @@ article{background:#15141d;border:1px solid var(--rule);overflow:hidden}article 
       <div class="aqua-wall">
         <div class="finder">
           <div class="finder-bar"><div class="traffic"><button class="aqua-close closer" type="button" aria-label="Close Finder and return to the desk">×</button><i aria-hidden="true"></i><i aria-hidden="true"></i></div><h2 id="mac-title">Winston’s Projects</h2><button class="aqua-back closer" type="button">Back to desk</button></div>
-          <div class="finder-layout">
-            <div class="filters" aria-label="Project folders"><strong>Places</strong><button class="folder" type="button" data-mac="apps"><span class="folder-icon" aria-hidden="true"></span> Applications</button><button class="folder" type="button" data-mac="games"><span class="folder-icon" aria-hidden="true"></span> Games</button></div>
-            <div class="finder-main"><h3 class="finder-heading" id="folder-label">Applications</h3><div class="project-grid" id="projects" aria-live="polite"></div></div>
-          </div>
-          <div class="finder-foot" id="finder-count">2 items</div>
+          <div class="desktop-layout">
+<p>Click a folder to send its title card to the printer.</p>
+<ul class="desktop-folders" id="folders" aria-label="Portfolio section folders"></ul>
+</div>
+<div class="finder-foot" id="finder-count">Portfolio folders</div>
         </div>
       </div>
     </div>
     <div class="g3-chin" aria-hidden="true"><span>PRESSROOM / G3</span><span class="g3-vents"></span><span class="g3-light"></span></div>
   </div>
 </dialog>
-<dialog id="print" class="print" aria-labelledby="print-title"><div class="titlebar"><span class="mono">02 / Output tray</span><button class="chip closer" aria-label="Back to desk">× Back</button></div><div class="inner"><h2 id="print-title">Print a proof</h2><p>Pick a piece and watch it come through the output slot.</p><div class="filters"><button class="chip" data-print="photo">Photography</button><button class="chip" data-print="design">Design</button></div><div class="output"><div id="pieces" class="pieces"></div><div class="picked"><h3 id="piece-title"></h3><p id="piece-desc"></p><button class="chip run" id="print-button">↓ Print this proof</button><div class="tray" id="tray" hidden><div class="slot"></div><figure class="sheet" id="proof-sheet"><div class="proofmark"><span id="proof-title"></span><span class="swatches" aria-hidden="true"></span></div><img id="proof-image" alt=""></figure></div><a class="link" id="piece-link" href="https://www.winstonfulbright.com" target="_blank" rel="noopener">Full work ↗</a><span class="sr" id="print-status" role="status"></span></div></div></div></dialog>
 <script>
 'use strict';
-const base='https://www.winstonfulbright.com', $=s=>document.querySelector(s), scene=$('#scene');
-const works={
-apps:[['PrintScale','Prepare bleed, imposition, and duplex sheets in the browser.','printscale-case-study-before-after-0b5fd411d.webp','https://winman9999.github.io/printscale/','/work/printscale/'],['Spoolhouse','An interactive cassette listening room built around a real band.','spoolhouse-player.jpg','https://spoolhouse-tape-deck.humbleoffering69420.chatgpt.site/','/work/spoolhouse/']],
-games:[['Survive skATL','Skate through Atlanta and defend your safehouse.','card-skatl.webp','https://deadblock.humbleoffering69420.chatgpt.site/'],['PacJack','A fast arcade demo built for keyboard play.','card-pacjack.webp','https://pacjack-arcade.humbleoffering69420.chatgpt.site/']],
-photo:[['In the American South','Large-format film portraits inspired by Richard Avedon.','photo-in-the-american-south-720.webp','/in-the-american-south/'],['Flowers Interrupted','Raw image data distorted with audio effects in Audacity.','photo-flowers-glitch-720.webp','/flowers-glitch/']],
-design:[['Big Ass Biscuits','Restaurant branding, character art, and application mockups.','babs-approved.webp','/work/big-ass-biscuits/'],['PerfecPress','Apparel trends, material testing, and the Ombré Glitter launch.','legacy-design-perfecpress-htv-800.webp','/work/perfecpress/']]};
-function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt)x.textContent=txt;return x}
-function link(txt,href,cls){const a=el('a',cls,txt);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
-function pressState(group,key){document.querySelectorAll('[data-'+group+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[group]===key)))}
-function folder(key){pressState('mac',key);$('#folder-label').textContent=key==='games'?'Games':'Applications';$('#finder-count').textContent=works[key].length+' items';const grid=$('#projects');grid.replaceChildren();works[key].forEach(([name,desc,file,url,project])=>{const card=el('article'),img=el('img','thumb'),copy=el('div','copy');img.alt=name+' project preview';img.src=base+'/assets/'+file;copy.append(el('h3','',name),el('p','',desc),link(key==='games'?'Play ↗':'Launch ↗',url,'link live'));if(project)copy.append(link('Case study ↗',base+project,'link'));card.append(img,copy);grid.append(card)})}
-let type='photo',selected=0,opener;
-function pick(i){selected=i;const [name,desc,,url]=works[type][i];$('#piece-title').textContent=name;$('#piece-desc').textContent=desc;$('#piece-link').href=base+url;$('#tray').hidden=true;$('#print-status').textContent='';Array.from($('#pieces').children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))}
-function collection(key){type=key;pressState('print',key);const list=$('#pieces');list.replaceChildren();works[key].forEach(([name],i)=>{const b=el('button','chip',name);b.type='button';b.onclick=()=>pick(i);list.append(b)});pick(0)}
-$('#print-button').onclick=()=>{const [name,,file]=works[type][selected];const img=$('#proof-image'),s=$('#proof-sheet');$('#proof-title').textContent='WF / '+name;img.alt=name+' sample';img.src=base+'/assets/'+file;$('#tray').hidden=false;s.classList.remove('feeding');void s.offsetWidth;s.classList.add('feeding');$('#print-status').textContent='Printed '+name+'.'};
-document.querySelectorAll('[data-mac]').forEach(b=>b.onclick=()=>folder(b.dataset.mac));
-document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>collection(b.dataset.print));
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{opener=b;const key=b.dataset.open;scene.dataset.focus=key==='mac'?'mac':'press';if(key==='mac'&&!$('#projects').children.length)folder('apps');if(key==='print'&&!$('#pieces').children.length)collection('photo');document.getElementById(key).showModal()});
-document.querySelectorAll('dialog').forEach(d=>{d.querySelectorAll('.closer').forEach(b=>b.onclick=()=>d.close());d.addEventListener('close',()=>{delete scene.dataset.focus;opener?.focus()})});
+const base='https://www.winstonfulbright.com', $=s=>document.querySelector(s), scene=$('#scene'), mac=$('#mac');
+const sections=[
+ {name:'Print Production',desc:'From incoming artwork to a finished press sheet: imposition, production testing, and the tools that make the work easier.',loc:'/work/printscale/',more:'Read the PrintScale case study',projects:[
+  ['PrintScale','A browser tool for imposition, bleed, and duplex output.','printscale-case-study-before-after-0b5fd411d.webp','/work/printscale/','Case study'],
+  ['PerfecPress','Hands-on material testing and product development for garment decoration.','legacy-design-perfecpress-htv-800.webp','/work/perfecpress/','Case study']]},
+ {name:'Apps & Interactive',desc:'Tools for printing, listening, and making music in the browser, plus a developing preschool show.',loc:'/#wf-play',more:'View all interactive projects',projects:[
+  ['PrintScale','Make a print-ready sheet in the browser.','printscale-case-study-before-after-0b5fd411d.webp','/work/printscale/','Case study','https://winman9999.github.io/printscale/'],
+  ['Spoolhouse','A cassette-inspired listening room built around a real band.','spoolhouse-player.jpg','/work/spoolhouse/','Case study','https://spoolhouse-tape-deck.humbleoffering69420.chatgpt.site/'],
+  ['Twin Pan Studio','Play a virtual steel pan, add effects, and build a loop.','card-twin-pan.webp','https://twin-pan-studio.humbleoffering69420.chatgpt.site','Play demo'],
+  ['Winston’s World','A preschool show concept built around music and handmade sets.','winstons-world-stage-d86988d0e.jpg','/#wf-play','View project']]},
+ {name:'Games',desc:'Four browser games across strategy, arcade, action, and narrative. Open a demo or read about the design on the portfolio.',loc:'/#wf-games',more:'Explore the game projects',projects:[
+  ['Gundam Tower Defense','Manage the clock, build your defense, and take squads through fan-made campaigns.','card-gundam.webp','https://gundam-frontline-defense.humbleoffering69420.chatgpt.site/','Play demo'],
+  ['PacJack','A quick arcade demo built for keyboard play.','card-pacjack.webp','https://pacjack-arcade.humbleoffering69420.chatgpt.site/','Play demo'],
+  ['Survive skATL','Skate through Atlanta and defend your safehouse.','card-skatl.webp','https://deadblock.humbleoffering69420.chatgpt.site/','Play demo'],
+  ['Messiah Simulator','A pixel-art narrative RPG set in Roman-occupied Galilee.','card-messiah.webp','https://winman9999.github.io/messiah-simulator/','Play demo']]},
+ {name:'Graphic Design',desc:'Restaurant branding, art direction, and production design for work that shows up in the real world.',loc:'/#wf-work',more:'View the design & photo gallery',projects:[
+  ['Big Ass Biscuits','From comic-book inspiration to a brand with three logo lockups and restaurant applications.','babs-approved.webp','/work/big-ass-biscuits/','Case study'],
+  ['PerfecPress','How trend research and wash testing shaped the Ombré Glitter product launch.','legacy-design-perfecpress-htv-800.webp','/work/perfecpress/','Case study']]},
+ {name:'Photography',desc:'Large-format film portraits, fashion, and experimental images made by running image data through audio effects.',loc:'/photography/',more:'Browse the photography archive',projects:[
+  ['In the American South','Large-format film portraits influenced by Richard Avedon.','photo-in-the-american-south-720.webp','/in-the-american-south/','View series'],
+  ['Flowers Interrupted','Image data distorted with audio effects in Audacity.','photo-flowers-glitch-720.webp','/flowers-glitch/','View series']]},
+ {name:'About',desc:'Meet Winston Fulbright, a Georgia-based designer, photographer, and maker with a background in art direction and print production.',loc:'/#wf-about',more:'Read about Winston'},
+ {name:'Résumé',desc:'A quick route to Winston’s work history, creative skills, and résumé.',loc:'/#wf-resume',more:'View the résumé section'},
+ {name:'Contact',desc:'Get in touch about work in design, photography, print, or creative technology.',loc:'/#wf-contact',more:'View contact options'}
+];
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
+function url(href){return href.startsWith('/')?base+href:href}
+function link(txt,href){const a=el('a','link',txt+' ↗');a.href=url(href);a.target='_blank';a.rel='noopener noreferrer';return a}
+let opener,selected=-1,job=0,printing=false;
+function openMac(from){opener=from;mac.showModal();($('#folders button[aria-pressed="true"]')||$('#folders button'))?.focus()}
+function lookAtPrint(){const sheet=$('#printed');sheet.focus({preventScroll:true});sheet.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function queuePrint(i){
+ const s=sections[i];if(!s)return;
+ const slip=$('#desk-slip'), paper=el('span','slip-paper');
+ selected=i;job++;
+ const ticket=String(job).padStart(3,'0');
+ const ink=el('span','swatches');ink.setAttribute('aria-hidden','true');
+ paper.append(el('small','','WF / PROOF '+ticket),el('strong','',s.name),ink);
+ slip.replaceChildren(paper);slip.hidden=false;scene.dataset.hasProof='';
+ $('#print-id').textContent='WF / Output tray / Proof '+ticket;
+ $('#printed-title').textContent=s.name;$('#printed-copy').textContent=s.desc;
+ const more=$('#printed-more');more.href=url(s.loc);more.textContent=s.more+' ↗';
+ const cards=$('#proof-projects');cards.replaceChildren();cards.hidden=!s.projects?.length;
+ for(const [name,desc,imgfile,href,label,demo] of (s.projects||[])){
+  const card=el('article'),img=el('img','thumb'),copy=el('div','copy');
+  img.src=base+'/assets/'+imgfile;img.alt=name+' project preview';img.loading='lazy';img.decoding='async';
+  copy.append(el('h3','',name),el('p','',desc),link(label,href));if(demo)copy.append(link('Launch demo',demo));
+  card.append(img,copy);cards.append(card);
+ }
+ $('#printed').hidden=false;
+ $('#print-status').textContent='Printed: '+s.name+'. Select the printer to read the card.';
+ for(const [k,b] of Array.from($('#folders').children).entries())b.firstElementChild.setAttribute('aria-pressed',String(k===i));
+ printing=true;mac.close();
+ const trigger=$('.hot.press');
+ trigger.focus({preventScroll:true});
+ scene.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+for(const [i,s] of sections.entries()){
+ const item=el('li'),b=el('button'),icon=el('span','folder-icon');
+ b.type='button';icon.setAttribute('aria-hidden','true');b.setAttribute('aria-pressed','false');
+ b.append(icon,el('span','',s.name));b.addEventListener('click',()=>queuePrint(i));item.append(b);$('#folders').append(item);
+}
+$('#finder-count').textContent=sections.length+' portfolio folders';
+document.querySelectorAll('[data-open="mac"]').forEach(b=>b.addEventListener('click',()=>openMac(b)));
+document.querySelectorAll('[data-open="print"]').forEach(b=>b.addEventListener('click',()=>{if(selected<0)openMac(b);else lookAtPrint()}));
+$('#choose-another').addEventListener('click',e=>openMac(e.currentTarget));
+mac.querySelectorAll('.closer').forEach(b=>b.addEventListener('click',()=>mac.close()));
+mac.addEventListener('close',()=>{if(printing){printing=false;$('.hot.press').focus({preventScroll:true})}else opener?.focus({preventScroll:true})});
 $('#quick-link').onclick=()=>{$('#quick').open=true};
 </script></body></html>
