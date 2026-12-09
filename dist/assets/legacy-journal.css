@@ -1,0 +1,7 @@
+.wf-journal-list{list-style:none;margin:2rem 0;padding:0;max-width:70ch}
+.wf-journal-list li{padding:1.25rem 0;border-top:1px solid currentColor}
+.wf-journal-list h2{margin:.3rem 0;font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.04em}
+.wf-journal-meta{font-size:.9rem}
+.wf-journal-body{max-width:65ch;font-size:clamp(1.12rem,2vw,1.35rem);line-height:1.55}
+.wf-journal-body p+p{margin-top:.75rem}
+.wf-journal-postnav{display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;margin-top:2.2rem}

@@ -1,0 +1,14 @@
+/* Decoration lives only in the paper gutters; never in the reading column. */
+#wf-portfolio[data-wf-editorial]{position:relative}
+#wf-portfolio .wf-edge-ink{
+ position:absolute;inset:0 0 auto;height:var(--edge-height,0px);z-index:6;
+ pointer-events:none!important;user-select:none;overflow:clip;contain:layout style;
+}
+#wf-portfolio .wf-edge-ink svg{
+ position:absolute;top:0;left:0;width:var(--edge-width,0px);height:100%;
+ display:block;overflow:hidden;pointer-events:none!important;
+}
+#wf-portfolio .wf-edge-ink svg+svg{left:auto;right:0;transform:scaleX(-1)}
+#wf-portfolio .wf-edge-ink g{transform-box:view-box}
+@media print{#wf-portfolio .wf-edge-ink{display:none}}
+@media(forced-colors:active){#wf-portfolio .wf-edge-ink{display:none}}

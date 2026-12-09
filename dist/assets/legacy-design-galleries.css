@@ -1,0 +1,8 @@
+.wf-legacy-gallery .wf-legacy-nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin:1.15rem 0 1.7rem;font-weight:700}
+.wf-legacy-gallery .wf-legacy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.wf-legacy-gallery .wf-legacy-banners{grid-template-columns:minmax(0,1fr)}
+.wf-legacy-gallery figure{background:none}
+.wf-legacy-gallery figure a{display:block;background:#e5e4dd}
+.wf-legacy-gallery figure a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wf-legacy-gallery figcaption{font-weight:700;margin:.55rem 0 0}
+@media(max-width:590px){.wf-legacy-gallery .wf-legacy-grid{grid-template-columns:minmax(0,1fr)}}

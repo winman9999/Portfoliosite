@@ -1,0 +1,27 @@
+#wf-resume .wf-resume-actions {
+  margin-top: 1rem; margin-bottom: 1.4rem;
+  display: flex; align-items: center; flex-wrap: wrap; gap: .55rem;
+}
+#wf-resume .wf-resume-actions a {
+  min-height: 44px; display: inline-flex; align-items: center;
+  overflow-wrap: anywhere;
+}
+#wf-resume .wf-resume-actions .wf-resume-download {
+  background: #171916; border-color: #171916; color: #fff;
+}
+#wf-contact .wf-email-actions {
+  min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1rem;
+}
+#wf-contact .wf-email-actions .wf-email { min-width: 0; overflow-wrap: anywhere; }
+#wf-contact .wf-copy-email:not([hidden]) {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .55rem .8rem;
+  color: inherit; background: transparent; border: 1px solid currentColor;
+  border-radius: 3px; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer;
+}
+#wf-contact .wf-copy-email:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 4px;
+}
+#wf-contact .wf-copy-status {
+  min-height: 1.5em; margin: .4rem 0 0; font-size: .875rem; color: inherit;
+}
