@@ -100,3 +100,17 @@
 .babs-lockups{background:var(--blue)}
 .babs-lockups figcaption{background:var(--paper)}
 .babs-lockups figure>img{padding:clamp(4px,1vw,14px);aspect-ratio:1.5}
+
+.babs-more {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  gap:.7rem; margin-top:clamp(2rem,5vw,4rem);
+}
+.babs-more .babs-kicker { grid-column:1/-1; margin-bottom:0 }
+.babs-more a {
+  display:grid; align-content:center; min-height:44px; padding:.8rem 1rem;
+  border:1px solid currentColor; color:inherit; text-decoration:none;
+  font-weight:750; font-size:1.18rem; overflow-wrap:anywhere;
+}
+.babs-more a span { font-size:.9rem; font-weight:400 }
+.babs-more a:is(:hover,:focus-visible) { background:var(--cream); color:var(--cherry) }
+.babs-more a:focus-visible { outline:3px solid var(--cherry); outline-offset:3px }

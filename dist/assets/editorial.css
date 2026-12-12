@@ -12,9 +12,57 @@
 #wf-portfolio #wf-employer-work{padding-top:clamp(48px,8vw,125px);padding-bottom:clamp(48px,8vw,125px)}
 #wf-portfolio .wf-focus-intro{max-width:60ch;font-size:clamp(1.02rem,2vw,1.24rem)}
 #wf-portfolio .wf-case-switch{display:none}
-#wf-portfolio .wf-case-switch[role=tablist]{display:flex;flex-wrap:wrap;gap:.52rem;margin:1.4rem 0 1rem}
-#wf-portfolio .wf-case-switch button{color:#171916;min-height:48px;display:flex;align-items:center;gap:.58rem;padding:.58rem .83rem;background:#f6f5ee;border:1px solid #92978b;border-radius:3px;font-weight:700}
-#wf-portfolio .wf-case-switch button span{font-family:ui-monospace,monospace;font-size:.7rem;opacity:.72}
+#wf-portfolio .wf-case-switch[role=tablist] {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem;
+  margin:1.4rem 0 1rem; scroll-margin-top:1.5rem;
+}
+#wf-portfolio .wf-case-switch button {
+  display:grid; grid-template-columns:auto 1fr; align-content:center;
+  column-gap:clamp(.55rem,1vw,1rem); text-align:left;
+  padding:clamp(.65rem,1.4vw,1.2rem); min-height:4.6rem;
+  font-weight:700; line-height:1.3; overflow-wrap:anywhere;
+}
+#wf-portfolio .wf-case-switch button span {
+  grid-row:1/3; font:700 .74rem/1.7 ui-monospace,monospace;
+}
+#wf-portfolio .wf-case-switch button strong { font-size:clamp(1rem,1.6vw,1.45rem); letter-spacing:-.035em }
+#wf-portfolio .wf-case-switch button small { font-size:.88rem; font-weight:400 }
+#wf-portfolio[data-wf-editorial] .wf-case-switch button:is(:hover,:focus-visible) { border-color:var(--signal-cyan) }
+#wf-portfolio[data-wf-editorial] .wf-case-switch button:focus-visible { outline:2px solid var(--signal-cyan); outline-offset:2px }
+#wf-portfolio .wf-case-paths { display:flex; flex-wrap:wrap; gap:.15rem 1.25rem }
+#wf-portfolio .wf-case-paths .wf-focus-link { max-width:100%; line-height:1.4 }
+#wf-portfolio .wf-focus-case { scroll-margin-top:1.5rem }
+#wf-portfolio .wf-focus-copy { min-width:0; overflow-wrap:anywhere }
+#wf-portfolio .wf-stamp, #wf-portfolio .wf-collagenote { pointer-events:none }
+#wf-portfolio .wf-cut:focus-visible { z-index:5 }
+#wf-portfolio .wf-hiring-actions { margin-top:1.3rem; gap:.35rem 1.35rem }
+#wf-portfolio .wf-hiring-actions a {
+  display:inline-flex; align-items:center; gap:.4rem; min-height:44px;
+  margin:0; padding:.4rem 0; font-size:.9rem; font-weight:700;
+}
+#wf-portfolio .wf-hiring-actions .wf-go { gap:.7rem }
+#wf-portfolio .wf-hiring-actions .wf-go span {
+  background:var(--ink); color:var(--paper); border-color:var(--ink);
+}
+#wf-portfolio .wf-hiring-actions .wf-go:hover span { transform:none; background:var(--red); color:var(--ink) }
+#wf-portfolio .wf-hiring-actions .wf-secondary { border:0; text-decoration:underline; text-underline-offset:.35em }
+#wf-portfolio .wf-hiring-actions .wf-secondary:hover { color:#972817 }
+#wf-portfolio .wf-caseend a { display:inline-flex; align-items:center; min-height:44px }
+@media(max-width:950px) {
+  #wf-portfolio .wf-case-switch[role=tablist] { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #wf-portfolio .wf-navlinks { flex-wrap:wrap; justify-content:flex-end; gap:0 1.1rem }
+}
+@media(max-width:760px) {
+  #wf-portfolio .wf-navlinks { justify-content:space-between }
+}
+@media(max-width:480px) {
+  #wf-portfolio .wf-case-switch button { grid-template-columns:1fr; padding:.6rem }
+  #wf-portfolio .wf-case-switch button span { display:none }
+  #wf-portfolio .wf-case-switch button small { font-size:.78rem }
+  #wf-portfolio .wf-hiring-actions { column-gap:1rem }
+  #wf-portfolio .wf-jobticket dl { grid-template-columns:1fr; gap:.25rem }
+  #wf-portfolio .wf-jobticket dd { margin-bottom:.45rem }
+}
 #wf-portfolio .wf-case-switch button[aria-selected=true]{color:#fff;background:#171916;border-color:#171916}
 #wf-portfolio .wf-focus-case{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-items:center;gap:clamp(14px,4vw,60px);border:1px solid #92978b;background:#f8f6ef;margin:.8rem 0;padding:clamp(13px,3vw,38px);min-width:0}
 #wf-portfolio .wf-focus-case[hidden]{display:none!important}
@@ -27,7 +75,6 @@
 #wf-portfolio .wf-resume-chapter{background:#e5e9df;padding-top:clamp(35px,6vw,72px);padding-bottom:clamp(35px,6vw,72px)}
 @media(max-width:700px){
  #wf-portfolio .wf-focus-case{grid-template-columns:minmax(0,1fr);gap:15px}
- #wf-portfolio .wf-case-switch button{flex:1;justify-content:center;min-width:6rem}
  #wf-portfolio .wf-navlinks{gap:5px 12px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:no-preference){

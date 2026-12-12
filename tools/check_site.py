@@ -28,7 +28,24 @@ for r,d in tree.items():
   elif p.fragment and p.fragment not in roots[path]:errors.append((r,'missing anchor',href))
 home=tree['/']
 chapters=home.xpath('//*[@data-chapter]/@id')
-if chapters and not (chapters[:4]==['wf-employer-work','wf-play','wf-games','wf-work'] and len(home.xpath('//*[@data-case-panel]'))==3):
- errors.append(('/','unexpected editorial chapter order or case count'))
+if chapters:
+ if chapters[:4]!=['wf-employer-work','wf-play','wf-games','wf-work']:
+  errors.append(('/','unexpected editorial chapter order'))
+ cases={'printscale-case':'printscale','perfecpress-case':'perfecpress',
+        'spoolhouse-case':'spoolhouse','babs-case':'big-ass-biscuits'}
+ controls=home.xpath('//*[@data-case-switch]//button/@data-case')
+ panels=home.xpath('//*[@data-case-panel]')
+ if controls!=list(cases) or [p.get('id') for p in panels]!=controls:
+  errors.append(('/','case selector and panel order must match all four case studies'))
+ for panel in panels:
+  slug=cases.get(panel.get('id'))
+  if f'/work/{slug}/' not in panel.xpath('.//a/@href'):
+   errors.append(('/','missing case-study link',panel.get('id')))
+ for slug in cases.values():
+  route=f'/work/{slug}/'
+  if route not in tree:continue
+  destinations={f'/work/{other}/' for other in cases.values() if other!=slug}
+  if not destinations.issubset(tree[route].xpath('//nav//a/@href')):
+   errors.append((route,'missing related case-study link'))
 print(json.dumps({'html_pages':len(tree),'errors':errors}))
 raise SystemExit(bool(errors))
