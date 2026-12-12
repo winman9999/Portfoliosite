@@ -6,7 +6,8 @@
   min-height: 44px; display: inline-flex; align-items: center;
   overflow-wrap: anywhere;
 }
-#wf-resume .wf-resume-actions .wf-resume-download {
+#wf-portfolio #wf-resume .wf-resume-download {
+  padding: .55rem .95rem; text-decoration: none;
   background: #171916; border-color: #171916; color: #fff;
 }
 #wf-contact .wf-email-actions {
@@ -24,4 +25,25 @@
 }
 #wf-contact .wf-copy-status {
   min-height: 1.5em; margin: .4rem 0 0; font-size: .875rem; color: inherit;
+}
+
+#wf-portfolio #wf-resume .wf-resume-download:is(:hover,:focus-visible) { background:#344239 }
+#wf-portfolio #wf-resume .wf-resume-actions a { gap:.28rem }
+#wf-portfolio #wf-resume-title { font-size:clamp(2rem,5vw,4rem) }
+#wf-portfolio #wf-resume dl {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+  margin:1.25rem 0 0; border-bottom:1px solid #a5a69e;
+}
+#wf-portfolio #wf-resume :is(dt,dd) {
+  padding:1rem 0; border-top:1px solid #a5a69e; margin:0; overflow-wrap:anywhere;
+}
+#wf-portfolio #wf-resume dt { font-weight:750; padding-right:1.2rem }
+#wf-portfolio #wf-resume dd a {
+  display:flex; align-items:center; width:fit-content; min-height:44px;
+  text-decoration:underline; text-underline-offset:.23em; font-weight:700;
+}
+@media(max-width:700px) {
+  #wf-portfolio #wf-resume dl { grid-template-columns:1fr }
+  #wf-portfolio #wf-resume dt { padding:1rem 0 .35rem }
+  #wf-portfolio #wf-resume dd { padding:0 0 .8rem; border-top:0 }
 }

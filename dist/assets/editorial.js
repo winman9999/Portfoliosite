@@ -27,17 +27,26 @@
    const i=panels.findIndex(p=>'#'+p.id===location.hash);
    if(i<0)return false;
    choose(i,false,false);
-   requestAnimationFrame(()=>panels[i].scrollIntoView({block:'start',behavior:'instant'}));
+   requestAnimationFrame(()=>group.scrollIntoView({block:'start',behavior:'instant'}));
    return true;
  }
  if(!route())choose(0,false,false);
  addEventListener('hashchange',route);
+ // Keep the last choice available to a copied URL or a trip back from a case study.
+ // Replacing the fragment avoids an extra Back step per arrow-key press.
+ function select(i,focus=false) {
+   choose(i,focus);
+   const hash='#'+panels[i].id;
+   if(location.hash!==hash && location.protocol!=='file:') {
+     try { history.replaceState(history.state,'',hash); } catch { /* Sandboxed preview. */ }
+   }
+ }
  tabs.forEach((t,i)=>{
-   t.addEventListener('click',()=>choose(i));
+   t.addEventListener('click',()=>select(i));
    t.addEventListener('keydown',e=>{
      const next={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
      if(next===undefined)return;
-     e.preventDefault();choose(next,true);
+     e.preventDefault();select(next,true);
    });
  });
  const chapters=[...root.querySelectorAll('[data-chapter]')];
